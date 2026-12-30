@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://namankhurpia.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"I tried to teach a speech model Hindi. It didn’t learn.","about":["LoRA fine-tuning","Text-to-speech","Sesame CSM-1B","Hindi","Model evaluation"],"url":"https://namankhurpia.github.io/hindi-speech-model.html","author":{"@type":"Person","@id":"https://namankhurpia.github.io/#naman","name":"Naman Khurpia","url":"https://namankhurpia.github.io/"}}
@@ -24,7 +24,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar wrap">
+<header class="bar">
   <a class="name" href="./">Naman Khurpia</a>
   <nav aria-label="Main">
     <a href="./#experience">Experience</a>
@@ -36,27 +36,27 @@
   </nav>
 </header>
 
-<main id="main" class="wrap case">
+<main id="main" class="case">
   <section class="hero" aria-label="Summary">
     <h1>I tried to teach a speech model Hindi. It didn’t learn.</h1>
+    <p class="links"><a class="pill" href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi">Code on GitHub</a><span>March 2026</span></p>
     <div class="extract">
-      <p class="source">I fine-tuned <mark class="c1">Sesame CSM-1B</mark>, an English-first speech model, on <mark class="c2">2,120 Hindi recordings</mark> using one rented <mark class="c4">RTX 5090</mark>. After 15 epochs, evaluation loss had improved by <mark class="c3">0.56%</mark> and the speech was still unintelligible. I first blamed the model and too little data. Then a code review found <mark class="c2">two bugs in my data pipeline</mark>.</p>
+      <p class="source">I fine-tuned <mark data-k="model" class="c1"><a href="https://huggingface.co/sesame/csm-1b">Sesame CSM-1B</a></mark>, an English-first speech model, on <mark data-k="data" class="c2">2,120 Hindi recordings</mark> using one rented <mark data-k="gpu" class="c4">RTX 5090</mark>. After 15 epochs, evaluation loss had improved by <mark data-k="loss" class="c3">0.56%</mark> and the speech was still unintelligible. I first blamed the model and too little data. Then a code review found <mark data-k="bugs" class="c1">two bugs in my data pipeline</mark>.</p>
       <dl class="record" aria-label="Key facts">
-        <div><dt>model</dt><dd class="c1">CSM-1B, 1.7B parameters</dd></div>
-        <div><dt>method</dt><dd class="c4">LoRA, 3.4M trainable</dd></div>
-        <div><dt>data</dt><dd class="c2">Google FLEURS Hindi</dd></div>
-        <div><dt>eval loss</dt><dd class="c3">111.80 to 111.17</dd></div>
-        <div><dt>word error</dt><dd class="c3">111% before, 105% after</dd></div>
+        <div data-k="model" class="c1"><dt>model</dt><dd>CSM-1B, 1.7B parameters</dd></div>
+        <div data-k="method" class="c4"><dt>method</dt><dd>LoRA, 3.4M trainable</dd></div>
+        <div data-k="data" class="c2"><dt>data</dt><dd>Google FLEURS Hindi</dd></div>
+        <div data-k="loss" class="c3"><dt>eval loss</dt><dd>111.80 to 111.17</dd></div>
+        <div data-k="wer" class="c3"><dt>word error</dt><dd>111% before, 105% after</dd></div>
       </dl>
     </div>
-    <p class="links"><a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi">Code on GitHub</a><span>March 2026</span></p>
   </section>
 
-  <section>
+  <section class="band">
     <h2>The problem</h2>
     <div class="prose">
       <p>CSM-1B turns text into conversational speech, but it was trained almost entirely on English. I wanted to know whether it could learn Hindi on hardware one person can afford, without a cluster.</p>
-      <p>Training all 1.7 billion parameters was out of reach. LoRA adds small trainable layers to a frozen model, which cut the job to <b>3.4 million parameters</b>, about 0.2% of the total.</p>
+      <p>Training all 1.7 billion parameters was out of reach. <a href="https://arxiv.org/abs/2106.09685">LoRA</a> adds small trainable layers to a frozen model, which cut the job to <b>3.4 million parameters</b>, about 0.2% of the total.</p>
     </div>
   </section>
 
@@ -66,7 +66,7 @@
       <p>I built the whole path from raw audio to a scored result, with one profile for a 16GB Mac and one for a CUDA GPU.</p>
     </div>
     <dl class="skills">
-      <div><dt>Data</dt><dd>FLEURS Hindi, resampled from 16kHz to 24kHz and paired into 1,060 two-turn conversations</dd></div>
+      <div><dt>Data</dt><dd><a href="https://huggingface.co/datasets/google/fleurs">FLEURS Hindi</a>, resampled from 16kHz to 24kHz and paired into 1,060 two-turn conversations</dd></div>
       <div><dt>Trained</dt><dd>LoRA at rank 32 on the backbone’s attention layers</dd></div>
       <div><dt>Frozen</dt><dd>The Mimi audio codec and the depth decoder</dd></div>
       <div><dt>Run</dt><dd>15 epochs, 1,995 steps, learning rate 2e-5, bf16</dd></div>
@@ -85,10 +85,10 @@
     </table></div>
   </section>
 
-  <section>
+  <section class="band">
     <h2>How I measured it</h2>
     <div class="prose">
-      <p>I used two checks: evaluation loss during training, and a round trip afterwards. For the round trip, the model spoke five Hindi sentences, Whisper medium transcribed them, and I compared the transcripts with the original text.</p>
+      <p>I used two checks: evaluation loss during training, and a round trip afterwards. For the round trip, the model spoke five Hindi sentences, <a href="https://github.com/openai/whisper">Whisper medium</a> transcribed them, and I compared the transcripts with the original text. The <a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi/blob/10eb697e25a7503fc5824268a32cf547b4cd5222/src/evaluate.py">evaluation script</a> is in the repo.</p>
     </div>
     <h3 class="sub">The curve that misled me</h3>
     <div class="prose"><p>Loss was still falling at epoch 10, so I extended the run to 15. On a zoomed axis that looks reasonable. On a full axis there is nothing to extend.</p></div>
@@ -117,6 +117,7 @@
         <h3>Three quarters of every batch was dropped</h3>
         <pre><code>convo = features[0]["conversation"]</code></pre>
         <p>The collator was written for the Mac profile, with a batch size of 1. The GPU profile used 4, and the collator still kept only the first. Each epoch trained on <mark class="c2">265 of 1,060 pairs</mark>, and evaluation scored 15 of 119.</p>
+        <p class="out"><a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi/blob/10eb697e25a7503fc5824268a32cf547b4cd5222/src/data.py#L132">See the collator</a> <a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi/blob/10eb697e25a7503fc5824268a32cf547b4cd5222/configs/gpu.yaml#L32">See the batch size</a></p>
       </article>
       <article>
         <h3>The target speech was never included</h3>
@@ -124,12 +125,13 @@
     {"type": "text", "text": tgt["transcription"]}
 ]}</code></pre>
         <p>Each pair held context audio and a target sentence, but the target’s audio was left out. The model only learned from the context clips, so <mark class="c2">half the recordings</mark> never reached it.</p>
+        <p class="out"><a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi/blob/10eb697e25a7503fc5824268a32cf547b4cd5222/src/data.py#L72-L77">See the training pair</a></p>
       </article>
     </div>
     <div class="prose"><p>Neither bug raised an error. Loss was logged, checkpoints saved and the charts looked normal.</p></div>
   </section>
 
-  <section>
+  <section class="band">
     <h2>What I’d do next</h2>
     <ol class="steps">
       <li><strong>Overfit ten clips first.</strong> If the model can’t memorize ten sentences, the pipeline is broken. This should come before any full run.</li>
@@ -141,9 +143,10 @@
   </section>
 </main>
 
-<footer class="wrap">
+<footer>
   <p><a href="./">Naman Khurpia</a></p>
   <p><a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi">Code</a> <a href="mailto:namankhurpia2@gmail.com">Email</a></p>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

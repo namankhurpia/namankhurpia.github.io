@@ -14,7 +14,7 @@ Areas of work: applied AI engineering, machine learning engineering, LLM enginee
 
 ## Experience
 
-### Ushur (Santa Clara, CA)
+### [Ushur](https://ushur.ai/) (Santa Clara, CA)
 Positions: Senior Data Scientist (February 2026 – present); AI Engineer (started September 2024).
 - Built a document extraction framework using agentic workflows, fine-tuned LLMs, vision-language models, OCR and quantized models. 95% extraction accuracy across 1,200 insurance entities, measured against ground truth that third-party customers curated by hand through human-in-the-loop review. Coverage: long-term and short-term disability, dental, vision, accident, basic and voluntary life, AD&D, hospital indemnity, critical illness.
 - Built stateful conversational agents with short-term and long-term memory using LangChain, LangGraph, Pydantic structured outputs and Langfuse tracing.
@@ -23,14 +23,14 @@ Positions: Senior Data Scientist (February 2026 – present); AI Engineer (start
 - Evaluates LLMs with log-probability analysis, LLM-as-a-judge, rank consistency, response entropy and retrieval benchmarks.
 - Led a customer-facing data science role, turning business requirements into AI and ML deliverables.
 
-### Inpleo, Machine Learning Engineer (March 2024 – June 2024, Pittsburgh, PA)
+### [Inpleo](https://inpleo.com/), Machine Learning Engineer (March 2024 – June 2024, Pittsburgh, PA)
 - Trained a LayoutLMv3 document OCR model with PyTorch Lightning on multiple GPUs, with Kafka ingestion.
 - Fine-tuned LLMs for entity classification, improving label accuracy over heuristic baselines, and for OCR correction.
 
-### Eitacies, Machine Learning Engineer Intern (August 2023 – January 2024, Santa Clara, CA)
+### [Eitacies](https://www.eitacies.com/), Machine Learning Engineer Intern (August 2023 – January 2024, Santa Clara, CA)
 - Developed an NLP model to detect racial discrimination in video, used with a real-time pipeline. Added emotion recognition with OpenCV.
 
-### Tata Consultancy Services, System Engineer, Machine Learning (January 2020 – July 2022, Bangalore, India)
+### [Tata Consultancy Services](https://www.tcs.com/), System Engineer, Machine Learning (January 2020 – July 2022, Bangalore, India)
 - Led design and development of an NLP fraud detection system for user transactions.
 - Trained an RNN for COBOL to Java Spring conversion on a 10-million-line codebase: 68% accuracy, the highest on the team's internal benchmark.
 - Worked on Western Union payment services covering 100+ countries and about 1 million transactions a day.
@@ -69,5 +69,5 @@ Positions: Senior Data Scientist (February 2026 – present); AI Engineer (start
 
 - Ushur hackathon winner, for a real-time voice agent.
 - OpenAI award for 10 billion API tokens, a team milestone driven by Ushur's document extraction and conversational AI.
-- Mentor, Grace Hopper Conference, 2023.
+- Mentor, Grace Hopper Conference, 2023. Contributed to the [Node.js website](https://github.com/nodejs/nodejs.org/pull/5847).
 - First prize, MLH Local Hack Day, 2018.

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -49,7 +49,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar wrap">
+<header class="bar">
   <a class="name" href="#main">Naman Khurpia</a>
   <nav aria-label="Main">
     <a href="#experience">Experience</a>
@@ -61,35 +61,34 @@
   </nav>
 </header>
 
-<main id="main" class="wrap">
+<main id="main">
   <section class="hero" aria-label="Introduction">
     <h1>I build LLM systems that hold up in production.</h1>
+    <p class="links">
+      <a class="pill" href="mailto:namankhurpia2@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/namankhurpia/">LinkedIn</a>
+      <a href="https://github.com/namankhurpia">GitHub</a>
+    </p>
 
     <div class="extract" id="about">
-      <p class="source">I’m Naman Khurpia, a <mark data-k="role" class="c1">Senior Data Scientist</mark> at <mark data-k="company" class="c2">Ushur</mark>. I’ve spent <mark data-k="experience" class="c3">5+ years</mark> building production ML, from fraud detection to AI agents. My document extraction framework combines <mark data-k="methods" class="c4">agentic workflows, fine-tuned LLMs and quantized models</mark>, and reaches <mark data-k="accuracy" class="c3">95% accuracy</mark> across 1,200 insurance entities. I also build <mark data-k="systems" class="c4">RAG assistants, voice agents and the evaluation behind them</mark>.</p>
-      <dl class="record" aria-label="The same introduction as structured data">
-        <div data-k="role"><dt>role</dt><dd class="c1">Senior Data Scientist</dd></div>
-        <div data-k="company"><dt>company</dt><dd class="c2">Ushur</dd></div>
-        <div data-k="experience"><dt>experience</dt><dd class="c3">5+ years</dd></div>
-        <div data-k="methods"><dt>methods</dt><dd class="c4">Agents, fine-tuning, quantization</dd></div>
-        <div data-k="accuracy"><dt>accuracy</dt><dd class="c3">95% across 1,200 entities</dd></div>
-        <div data-k="systems"><dt>systems</dt><dd class="c4">RAG, voice, evaluation</dd></div>
+      <p class="source">I’m Naman Khurpia, a <mark data-k="now" class="c1">Senior Data Scientist</mark> at <mark data-k="now" class="c1"><a href="https://ushur.ai/">Ushur</a></mark>. I’ve spent <mark data-k="experience" class="c3">5+ years</mark> building production ML, from fraud detection to AI agents. My document extraction framework combines <mark data-k="stack" class="c2">agentic workflows, fine-tuned LLMs and quantized models</mark>, and reaches <mark data-k="accuracy" class="c3">95% accuracy</mark> on most insurance documents. I also build <mark data-k="builds" class="c4">RAG assistants, voice agents and the evaluation behind them</mark>.</p>
+      <dl class="record" aria-label="At a glance">
+        <div data-k="now" class="c1"><dt>Now</dt><dd>Senior Data Scientist at Ushur</dd></div>
+        <div data-k="experience" class="c3"><dt>Experience</dt><dd>5+ years in production ML</dd></div>
+        <div data-k="builds" class="c4"><dt>Builds</dt><dd>AI agents, RAG and document extraction</dd></div>
+        <div data-k="stack" class="c2"><dt>Core stack</dt><dd>Python, PyTorch, LangGraph, AWS</dd></div>
+        <div data-k="education" class="c1"><dt>Education and research</dt><dd>MS in Computer Science, IEEE and Springer papers</dd></div>
+        <div data-k="location" class="c3"><dt>Based in</dt><dd>San Francisco Bay Area</dd></div>
       </dl>
     </div>
 
-    <p class="links">
-      <a href="mailto:namankhurpia2@gmail.com">Email me</a>
-      <a href="https://www.linkedin.com/in/namankhurpia/">LinkedIn</a>
-      <a href="https://github.com/namankhurpia">GitHub</a>
-      <span>San Jose, California</span>
-    </p>
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
 
     <article class="job">
-      <header><h3>Ushur</h3><p>Senior Data Scientist</p><p class="when">Feb 2026 – present</p><p class="role">AI Engineer</p><p class="when">Started Sep 2024</p><p class="when">Santa Clara, CA</p></header>
+      <header><h3><a href="https://ushur.ai/">Ushur</a></h3><p>Senior Data Scientist</p><p class="when">Feb 2026 – present</p><p class="role">AI Engineer</p><p class="when">Started Sep 2024</p><p class="when">Santa Clara, CA</p></header>
       <div>
         <h4>Document extraction</h4>
         <p>Built the framework that pulls structured data from unstructured insurance and RFP documents, using agentic LLMs, vision-language models, OCR and quantized models. Human review is built in for high-stakes quoting.</p>
@@ -113,7 +112,7 @@
     </article>
 
     <article class="job">
-      <header><h3>Inpleo</h3><p>Machine Learning Engineer</p><p class="when">Mar 2024 – Jun 2024<br>Pittsburgh, PA</p></header>
+      <header><h3><a href="https://inpleo.com/">Inpleo</a></h3><p>Machine Learning Engineer</p><p class="when">Mar 2024 – Jun 2024<br>Pittsburgh, PA</p></header>
       <ul>
         <li>Designed and trained a document OCR model with LayoutLMv3 and PyTorch Lightning, tuning <b>multi-GPU training</b> to fit memory limits on large document datasets.</li>
         <li>Set up Kafka ingestion for high-volume, real-time document streams.</li>
@@ -122,7 +121,7 @@
     </article>
 
     <article class="job">
-      <header><h3>Eitacies</h3><p>Machine Learning Engineer Intern</p><p class="when">Aug 2023 – Jan 2024<br>Santa Clara, CA</p></header>
+      <header><h3><a href="https://www.eitacies.com/">Eitacies</a></h3><p>Machine Learning Engineer Intern</p><p class="when">Aug 2023 – Jan 2024<br>Santa Clara, CA</p></header>
       <ul>
         <li>Developed an NLP model that detects racial discrimination in video, working with a real-time detection pipeline.</li>
         <li>Built human emotion recognition with OpenCV.</li>
@@ -130,22 +129,22 @@
     </article>
 
     <article class="job">
-      <header><h3>Tata Consultancy Services</h3><p>System Engineer (Machine Learning)</p><p class="when">Jan 2020 – Jul 2022<br>Bangalore, India</p></header>
+      <header><h3><a href="https://www.tcs.com/">Tata Consultancy Services</a></h3><p>System Engineer (Machine Learning)</p><p class="when">Jan 2020 – Jul 2022<br>Bangalore, India</p></header>
       <ul>
         <li>Led design and development of an NLP fraud detection system that flags suspicious transactions across a global user base.</li>
         <li>Trained an RNN to convert COBOL to Java Spring on a <b>10-million-line codebase</b>. Its 68% accuracy was the highest on the team’s internal benchmark.</li>
-        <li>Worked on Western Union’s payment services, which handled transactions from 100+ countries at about <b>1 million a day</b>.</li>
+        <li>Worked on <a href="https://www.westernunion.com/">Western Union</a>’s payment services, which handled transactions from 100+ countries at about <b>1 million a day</b>.</li>
       </ul>
     </article>
   </section>
 
-  <section id="case-study">
+  <section id="case-study" class="band">
     <h2>Case study</h2>
-    <a class="feature" href="hindi-speech-model.html">
+    <article class="feature">
       <div>
-        <h3>I tried to teach a speech model Hindi. It didn’t learn.</h3>
-        <p>I fine-tuned Sesame CSM-1B, a 1.7B-parameter speech model, on a single GPU. This covers how I built it, how I measured it and why it failed.</p>
-        <span class="go">Read the case study</span>
+        <h3><a href="hindi-speech-model.html">I tried to teach a speech model Hindi. It didn’t learn.</a></h3>
+        <p>I fine-tuned <a href="https://huggingface.co/sesame/csm-1b">Sesame CSM-1B</a>, a 1.7B-parameter speech model, on a single GPU. This covers how I built it, how I measured it and why it failed.</p>
+        <p class="out"><a href="hindi-speech-model.html">Read the case study</a> <a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi">Code on GitHub</a></p>
       </div>
       <dl class="record">
         <div><dt>method</dt><dd class="c4">LoRA, 3.4M trainable</dd></div>
@@ -153,25 +152,28 @@
         <div><dt>word error</dt><dd class="c3">111% before, 105% after</dd></div>
         <div><dt>finding</dt><dd class="c1">Two bugs in the data pipeline</dd></div>
       </dl>
-    </a>
+    </article>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
+    <div class="grid">
 
     <article class="project">
       <h3><a href="https://github.com/namankhurpia/Search-Engine-Tool-MCP">Insight Engine</a></h3>
       <div>
         <p>One web-research endpoint for LLM agents. An agent sends a type and a query and gets clean, cited JSON back. Nine actions route between raw search and synthesized answers to control cost.</p>
         <p class="stack">Python, Perplexity Search and Sonar APIs</p>
+        <p class="out"><a href="https://github.com/namankhurpia/Search-Engine-Tool-MCP">GitHub</a></p>
       </div>
     </article>
 
     <article class="project">
       <h3><a href="https://github.com/namankhurpia/Easy-open-ai">Easy OpenAI</a></h3>
       <div>
-        <p>An open-source Java library for the OpenAI API covering chat, vision, speech, transcription, images and moderation, with async, multithreaded and multi-key calls. Published on <a href="https://central.sonatype.com/artifact/io.github.namankhurpia/easyopenai">Maven Central</a>.</p>
+        <p>An open-source Java library for the OpenAI API covering chat, vision, speech, transcription, images and moderation, with async, multithreaded and multi-key calls. Published on Maven Central.</p>
         <p class="stack">Java, Maven, Gradle</p>
+        <p class="out"><a href="https://github.com/namankhurpia/Easy-open-ai">GitHub</a> <a href="https://central.sonatype.com/artifact/io.github.namankhurpia/easyopenai">Maven Central</a></p>
       </div>
     </article>
 
@@ -180,6 +182,7 @@
       <div>
         <p>An admissions platform that evaluates and ranks applicants from their resume, statement of purpose and scores. My team built the first version in 24 hours at UB Hacking.</p>
         <p class="stack">Python, Transformers, MongoDB</p>
+        <p class="out"><a href="https://github.com/namankhurpia/AdmitWise">GitHub</a></p>
       </div>
     </article>
 
@@ -188,10 +191,12 @@
       <div>
         <p>My master’s project. Fine-tuned RoBERTa, DistilBERT and Sentence Transformers to find and classify the spoiler behind a clickbait post, reaching <b>73% accuracy</b>.</p>
         <p class="stack">Transformers, Hugging Face</p>
+        <p class="out"><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP">GitHub</a> <a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP/blob/main/reports/namankhu.pdf">Report (PDF)</a></p>
       </div>
     </article>
 
-    <p class="more">Earlier work includes the Android apps <a href="https://github.com/namankhurpia/Paper-VIT">Paper VIT</a> and <a href="https://github.com/namankhurpia/Easy-Ed">Easy Ed</a>, and the game <a href="https://github.com/namankhurpia/Coneato-v2">Coneato</a>. <a href="https://github.com/namankhurpia?tab=repositories">See everything on GitHub</a>.</p>
+    </div>
+    <p class="more">Earlier work includes the Android apps <a href="https://github.com/namankhurpia/Paper-VIT">Paper VIT</a> and <a href="https://github.com/namankhurpia/Easy-Ed">Easy Ed</a>, and the game <a href="https://github.com/namankhurpia/Coneato-v2">Coneato</a>, which you can <a href="https://coneatov2.web.app/">play online</a>. <a href="https://github.com/namankhurpia?tab=repositories">See everything on GitHub</a>.</p>
   </section>
 
   <section id="research">
@@ -203,7 +208,7 @@
     </ul>
   </section>
 
-  <section id="skills">
+  <section id="skills" class="band">
     <h2>Skills</h2>
     <dl class="skills">
       <div><dt>LLM systems</dt><dd>RAG, AI agents, MCP, LangChain, LangGraph, vector search, guardrails, prompt engineering, structured outputs</dd></div>
@@ -217,11 +222,11 @@
   <section id="achievements">
     <h2>Education and awards</h2>
     <ul class="papers">
-      <li><strong>MS, Computer Science and Engineering</strong><span>University at Buffalo, 2024. AI specialization, GPA 3.83/4.</span></li>
-      <li><strong>BTech, Computer Science and Engineering</strong><span>Vellore Institute of Technology, 2020. GPA 8.49/10.</span></li>
+      <li><strong>MS, Computer Science and Engineering</strong><span><a href="https://www.buffalo.edu/">University at Buffalo</a>, 2024. AI specialization, GPA 3.83/4.</span></li>
+      <li><strong>BTech, Computer Science and Engineering</strong><span><a href="https://vit.ac.in/">Vellore Institute of Technology</a>, 2020. GPA 8.49/10.</span></li>
       <li><strong>Ushur hackathon winner</strong><span>For a real-time voice agent that takes customer calls.</span></li>
       <li><strong>OpenAI award for 10 billion API tokens</strong><span>A team milestone, driven by Ushur’s document extraction and conversational AI.</span></li>
-      <li><strong>Mentor, Grace Hopper Conference</strong><span>2023. Open-source contribution to Node.js core.</span></li>
+      <li><strong>Mentor, Grace Hopper Conference</strong><span>2023. Contributed to the <a href="https://github.com/nodejs/nodejs.org/pull/5847">Node.js website</a>.</span></li>
       <li><strong>First prize, MLH Local Hack Day</strong><span>2018. An Android app that recognizes signs of depression.</span></li>
     </ul>
   </section>
@@ -232,20 +237,11 @@
   </section>
 </main>
 
-<footer class="wrap">
+<footer>
   <p>Naman Khurpia, San Jose, California</p>
-  <p><a href="llms.txt">Plain-text version for LLMs</a> <a href="https://leetcode.com/namankhurpia2/">LeetCode</a> <a href="https://suchadummyprogrammer.blogspot.com/">Blog</a></p>
+  <p><a href="llms.txt">Plain-text version for LLMs</a> <a href="https://www.linkedin.com/in/namankhurpia/">LinkedIn</a> <a href="https://github.com/namankhurpia">GitHub</a> <a href="https://leetcode.com/namankhurpia2/">LeetCode</a> <a href="https://suchadummyprogrammer.blogspot.com/">Blog</a></p>
 </footer>
 
-<script>
-// Hovering a phrase or a field highlights its counterpart.
-const box = document.querySelector('.extract');
-const link = k => {
-  box.classList.toggle('linked', !!k);
-  box.querySelectorAll('[data-k]').forEach(el => el.classList.toggle('on', el.dataset.k === k));
-};
-box.addEventListener('pointerover', e => link(e.target.closest('[data-k]')?.dataset.k));
-box.addEventListener('pointerleave', () => link());
-</script>
+<script src="site.js"></script>
 </body>
 </html>
