@@ -1,6 +1,6 @@
 # Naman Khurpia
 
-> Applied AI Engineer and Machine Learning Engineer in San Jose, California (San Francisco Bay Area). Senior Data Scientist at Ushur. 5+ years building production ML and LLM systems: document intelligence, retrieval-augmented generation (RAG), AI agents, voice agents, fine-tuning and LLM evaluation. MS in Computer Science, University at Buffalo. Published NLP researcher.
+> Applied AI Engineer and Machine Learning Engineer in San Francisco, California. Senior Data Scientist at Ushur. 5+ years building production ML and LLM systems: document intelligence, retrieval-augmented generation (RAG), AI agents, voice agents, fine-tuning and LLM evaluation. MS in Computer Science, University at Buffalo. Published NLP researcher.
 
 Areas of work: applied AI engineering, machine learning engineering, LLM engineering, NLP.
 
