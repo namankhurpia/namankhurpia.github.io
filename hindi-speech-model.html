@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: fine-tuning a speech model for Hindi | Naman Khurpia</title>
+<meta name="description" content="A failed LoRA fine-tune of Sesame CSM-1B for Hindi speech: the problem, the pipeline, how it was measured, the two data bugs behind the result, and what to do next.">
+<meta name="author" content="Naman Khurpia">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://namankhurpia.github.io/hindi-speech-model.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I tried to teach a speech model Hindi. It didn’t learn.">
+<meta property="og:description" content="A failed fine-tune, how I measured it, and the two bugs behind it.">
+<meta property="og:url" content="https://namankhurpia.github.io/hindi-speech-model.html">
+<meta property="og:image" content="https://namankhurpia.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"I tried to teach a speech model Hindi. It didn’t learn.","about":["LoRA fine-tuning","Text-to-speech","Sesame CSM-1B","Hindi","Model evaluation"],"url":"https://namankhurpia.github.io/hindi-speech-model.html","author":{"@type":"Person","@id":"https://namankhurpia.github.io/#naman","name":"Naman Khurpia","url":"https://namankhurpia.github.io/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="./">Naman Khurpia</a>
+  <nav aria-label="Main">
+    <a href="./#experience">Experience</a>
+    <a href="./#case-study">Case study</a>
+    <a href="./#projects">Projects</a>
+    <a href="./#research">Research</a>
+    <a href="./#skills">Skills</a>
+    <a class="solid" href="Naman-Khurpia-Resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap case">
+  <section class="hero" aria-label="Summary">
+    <h1>I tried to teach a speech model Hindi. It didn’t learn.</h1>
+    <div class="extract">
+      <p class="source">I fine-tuned <mark class="c1">Sesame CSM-1B</mark>, an English-first speech model, on <mark class="c2">2,120 Hindi recordings</mark> using one rented <mark class="c4">RTX 5090</mark>. After 15 epochs, evaluation loss had improved by <mark class="c3">0.56%</mark> and the speech was still unintelligible. I first blamed the model and too little data. Then a code review found <mark class="c2">two bugs in my data pipeline</mark>.</p>
+      <dl class="record" aria-label="Key facts">
+        <div><dt>model</dt><dd class="c1">CSM-1B, 1.7B parameters</dd></div>
+        <div><dt>method</dt><dd class="c4">LoRA, 3.4M trainable</dd></div>
+        <div><dt>data</dt><dd class="c2">Google FLEURS Hindi</dd></div>
+        <div><dt>eval loss</dt><dd class="c3">111.80 to 111.17</dd></div>
+        <div><dt>word error</dt><dd class="c3">111% before, 105% after</dd></div>
+      </dl>
+    </div>
+    <p class="links"><a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi">Code on GitHub</a><span>March 2026</span></p>
+  </section>
+
+  <section>
+    <h2>The problem</h2>
+    <div class="prose">
+      <p>CSM-1B turns text into conversational speech, but it was trained almost entirely on English. I wanted to know whether it could learn Hindi on hardware one person can afford, without a cluster.</p>
+      <p>Training all 1.7 billion parameters was out of reach. LoRA adds small trainable layers to a frozen model, which cut the job to <b>3.4 million parameters</b>, about 0.2% of the total.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I tried</h2>
+    <div class="prose">
+      <p>I built the whole path from raw audio to a scored result, with one profile for a 16GB Mac and one for a CUDA GPU.</p>
+    </div>
+    <dl class="skills">
+      <div><dt>Data</dt><dd>FLEURS Hindi, resampled from 16kHz to 24kHz and paired into 1,060 two-turn conversations</dd></div>
+      <div><dt>Trained</dt><dd>LoRA at rank 32 on the backbone’s attention layers</dd></div>
+      <div><dt>Frozen</dt><dd>The Mimi audio codec and the depth decoder</dd></div>
+      <div><dt>Run</dt><dd>15 epochs, 1,995 steps, learning rate 2e-5, bf16</dd></div>
+      <div><dt>Tracking</dt><dd>Weights &amp; Biases and TensorBoard</dd></div>
+    </dl>
+    <h3 class="sub">Getting it to run at all</h3>
+    <div class="prose"><p>Four problems came first. Several gave no useful error, so each looked like a model that wasn’t learning.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>What I saw</th><th>What was wrong</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Empty audio, no error</td><td>PyTorch build didn’t support the RTX 50-series</td><td>CUDA 12.8 wheels</td></tr>
+        <tr><td>Backward pass failed</td><td>An in-place write inside the depth decoder</td><td>Patched it to an out-of-place <code>torch.cat</code></td></tr>
+        <tr><td>Mixed-precision conflicts</td><td>The codec returned float32 to a bf16 backbone</td><td>Explicit casts, autocast off</td></tr>
+        <tr><td>Silent output</td><td>Greedy decoding</td><td>Sampling at temperature 0.7, top-k 50</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How I measured it</h2>
+    <div class="prose">
+      <p>I used two checks: evaluation loss during training, and a round trip afterwards. For the round trip, the model spoke five Hindi sentences, Whisper medium transcribed them, and I compared the transcripts with the original text.</p>
+    </div>
+    <h3 class="sub">The curve that misled me</h3>
+    <div class="prose"><p>Loss was still falling at epoch 10, so I extended the run to 15. On a zoomed axis that looks reasonable. On a full axis there is nothing to extend.</p></div>
+    <div class="charts">
+      <figure><figcaption>Evaluation loss by step, zoomed in</figcaption><svg viewBox="0 0 480 280" role="img" aria-label="Evaluation loss on a zoomed axis from 111 to 112, falling from 111.80 to 111.17"><line class="grid" x1="58" x2="466" y1="240.0" y2="240.0"/><text x="50" y="245.0" text-anchor="end">111.0</text><line class="grid" x1="58" x2="466" y1="133.0" y2="133.0"/><text x="50" y="138.0" text-anchor="end">111.5</text><line class="grid" x1="58" x2="466" y1="26.0" y2="26.0"/><text x="50" y="31.0" text-anchor="end">112.0</text><text x="58.0" y="264" text-anchor="middle">0</text><text x="160.0" y="264" text-anchor="middle">500</text><text x="262.0" y="264" text-anchor="middle">1,000</text><text x="364.0" y="264" text-anchor="middle">1,500</text><text x="466.0" y="264" text-anchor="end">2,000</text><polyline class="line" points="78.4,68.8 98.8,118.0 119.2,141.6 139.6,156.5 160.0,165.1 180.4,173.7 200.8,180.1 221.2,180.1 241.6,186.5 262.0,186.5 282.4,190.8 302.8,192.9 323.2,197.2 343.6,197.2 364.0,197.2 384.4,197.2 404.8,201.5 425.2,203.6 445.6,201.5 465.0,203.6"/><circle class="dot" cx="78.4" cy="68.8" r="4.5"/><text class="val" x="88.4" y="73.8" text-anchor="start">111.80</text><circle class="dot" cx="465.0" cy="203.6" r="4.5"/><text class="val" x="465.0" y="227.6" text-anchor="end">111.17</text><rect class="hit" x="67.4" y="26" width="22" height="214"><title>Step 100: eval loss 111.80</title></rect><rect class="hit" x="87.8" y="26" width="22" height="214"><title>Step 200: eval loss 111.57</title></rect><rect class="hit" x="108.2" y="26" width="22" height="214"><title>Step 300: eval loss 111.46</title></rect><rect class="hit" x="128.6" y="26" width="22" height="214"><title>Step 400: eval loss 111.39</title></rect><rect class="hit" x="149.0" y="26" width="22" height="214"><title>Step 500: eval loss 111.35</title></rect><rect class="hit" x="169.4" y="26" width="22" height="214"><title>Step 600: eval loss 111.31</title></rect><rect class="hit" x="189.8" y="26" width="22" height="214"><title>Step 700: eval loss 111.28</title></rect><rect class="hit" x="210.2" y="26" width="22" height="214"><title>Step 800: eval loss 111.28</title></rect><rect class="hit" x="230.6" y="26" width="22" height="214"><title>Step 900: eval loss 111.25</title></rect><rect class="hit" x="251.0" y="26" width="22" height="214"><title>Step 1,000: eval loss 111.25</title></rect><rect class="hit" x="271.4" y="26" width="22" height="214"><title>Step 1,100: eval loss 111.23</title></rect><rect class="hit" x="291.8" y="26" width="22" height="214"><title>Step 1,200: eval loss 111.22</title></rect><rect class="hit" x="312.2" y="26" width="22" height="214"><title>Step 1,300: eval loss 111.20</title></rect><rect class="hit" x="332.6" y="26" width="22" height="214"><title>Step 1,400: eval loss 111.20</title></rect><rect class="hit" x="353.0" y="26" width="22" height="214"><title>Step 1,500: eval loss 111.20</title></rect><rect class="hit" x="373.4" y="26" width="22" height="214"><title>Step 1,600: eval loss 111.20</title></rect><rect class="hit" x="393.8" y="26" width="22" height="214"><title>Step 1,700: eval loss 111.18</title></rect><rect class="hit" x="414.2" y="26" width="22" height="214"><title>Step 1,800: eval loss 111.17</title></rect><rect class="hit" x="434.6" y="26" width="22" height="214"><title>Step 1,900: eval loss 111.18</title></rect><rect class="hit" x="454.0" y="26" width="22" height="214"><title>Step 1,995: eval loss 111.17</title></rect></svg></figure>
+      <figure><figcaption>The same numbers, axis from zero</figcaption><svg viewBox="0 0 480 280" role="img" aria-label="The same evaluation loss on an axis from 0 to 120, a flat line"><line class="grid" x1="58" x2="466" y1="240.0" y2="240.0"/><text x="50" y="245.0" text-anchor="end">0</text><line class="grid" x1="58" x2="466" y1="168.7" y2="168.7"/><text x="50" y="173.7" text-anchor="end">40</text><line class="grid" x1="58" x2="466" y1="97.3" y2="97.3"/><text x="50" y="102.3" text-anchor="end">80</text><line class="grid" x1="58" x2="466" y1="26.0" y2="26.0"/><text x="50" y="31.0" text-anchor="end">120</text><text x="58.0" y="264" text-anchor="middle">0</text><text x="160.0" y="264" text-anchor="middle">500</text><text x="262.0" y="264" text-anchor="middle">1,000</text><text x="364.0" y="264" text-anchor="middle">1,500</text><text x="466.0" y="264" text-anchor="end">2,000</text><polyline class="line" points="78.4,40.6 98.8,41.0 119.2,41.2 139.6,41.4 160.0,41.4 180.4,41.5 200.8,41.6 221.2,41.6 241.6,41.6 262.0,41.6 282.4,41.6 302.8,41.7 323.2,41.7 343.6,41.7 364.0,41.7 384.4,41.7 404.8,41.7 425.2,41.7 445.6,41.7 465.0,41.7"/><circle class="dot" cx="78.4" cy="40.6" r="4.5"/><text class="val" x="88.4" y="64.6" text-anchor="start">111.80</text><circle class="dot" cx="465.0" cy="41.7" r="4.5"/><text class="val" x="465.0" y="65.7" text-anchor="end">111.17</text><rect class="hit" x="67.4" y="26" width="22" height="214"><title>Step 100: eval loss 111.80</title></rect><rect class="hit" x="87.8" y="26" width="22" height="214"><title>Step 200: eval loss 111.57</title></rect><rect class="hit" x="108.2" y="26" width="22" height="214"><title>Step 300: eval loss 111.46</title></rect><rect class="hit" x="128.6" y="26" width="22" height="214"><title>Step 400: eval loss 111.39</title></rect><rect class="hit" x="149.0" y="26" width="22" height="214"><title>Step 500: eval loss 111.35</title></rect><rect class="hit" x="169.4" y="26" width="22" height="214"><title>Step 600: eval loss 111.31</title></rect><rect class="hit" x="189.8" y="26" width="22" height="214"><title>Step 700: eval loss 111.28</title></rect><rect class="hit" x="210.2" y="26" width="22" height="214"><title>Step 800: eval loss 111.28</title></rect><rect class="hit" x="230.6" y="26" width="22" height="214"><title>Step 900: eval loss 111.25</title></rect><rect class="hit" x="251.0" y="26" width="22" height="214"><title>Step 1,000: eval loss 111.25</title></rect><rect class="hit" x="271.4" y="26" width="22" height="214"><title>Step 1,100: eval loss 111.23</title></rect><rect class="hit" x="291.8" y="26" width="22" height="214"><title>Step 1,200: eval loss 111.22</title></rect><rect class="hit" x="312.2" y="26" width="22" height="214"><title>Step 1,300: eval loss 111.20</title></rect><rect class="hit" x="332.6" y="26" width="22" height="214"><title>Step 1,400: eval loss 111.20</title></rect><rect class="hit" x="353.0" y="26" width="22" height="214"><title>Step 1,500: eval loss 111.20</title></rect><rect class="hit" x="373.4" y="26" width="22" height="214"><title>Step 1,600: eval loss 111.20</title></rect><rect class="hit" x="393.8" y="26" width="22" height="214"><title>Step 1,700: eval loss 111.18</title></rect><rect class="hit" x="414.2" y="26" width="22" height="214"><title>Step 1,800: eval loss 111.17</title></rect><rect class="hit" x="434.6" y="26" width="22" height="214"><title>Step 1,900: eval loss 111.18</title></rect><rect class="hit" x="454.0" y="26" width="22" height="214"><title>Step 1,995: eval loss 111.17</title></rect></svg></figure>
+    </div>
+    <details><summary>See the numbers</summary>
+      <p>Most points are read off the Weights &amp; Biases chart, so treat the second decimal as approximate.</p>
+      <table class="narrow"><thead><tr><th>Step</th><th>Eval loss</th></tr></thead><tbody><tr><td>100</td><td>111.80</td></tr><tr><td>200</td><td>111.57</td></tr><tr><td>300</td><td>111.46</td></tr><tr><td>400</td><td>111.39</td></tr><tr><td>500</td><td>111.35</td></tr><tr><td>600</td><td>111.31</td></tr><tr><td>700</td><td>111.28</td></tr><tr><td>800</td><td>111.28</td></tr><tr><td>900</td><td>111.25</td></tr><tr><td>1,000</td><td>111.25</td></tr><tr><td>1,100</td><td>111.23</td></tr><tr><td>1,200</td><td>111.22</td></tr><tr><td>1,300</td><td>111.20</td></tr><tr><td>1,400</td><td>111.20</td></tr><tr><td>1,500</td><td>111.20</td></tr><tr><td>1,600</td><td>111.20</td></tr><tr><td>1,700</td><td>111.18</td></tr><tr><td>1,800</td><td>111.17</td></tr><tr><td>1,900</td><td>111.18</td></tr><tr><td>1,995</td><td>111.17</td></tr></tbody></table>
+    </details>
+    <h3 class="sub">Word error rate</h3>
+    <div class="prose">
+      <p>The original model scored <b>111%</b> and the fine-tuned one <b>105%</b>. The rate passes 100% when the transcript has more wrong words than the sentence has words. With five sentences and random sampling, a gap that small is noise. Neither model spoke Hindi.</p>
+      <p>One thing did change. The original model’s clips were all about 20 seconds, the length limit. The fine-tuned clips ran roughly 3 to 10 seconds. It may have started to learn when to stop, though not what to say.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why it failed</h2>
+    <div class="prose">
+      <p>My first explanation was scale: an English-first model, too little data, and LoRA on attention layers only. All three are plausible. But a later review of the code found two bugs that mean <b>this run never tested that explanation</b>.</p>
+    </div>
+    <div class="bugs">
+      <article>
+        <h3>Three quarters of every batch was dropped</h3>
+        <pre><code>convo = features[0]["conversation"]</code></pre>
+        <p>The collator was written for the Mac profile, with a batch size of 1. The GPU profile used 4, and the collator still kept only the first. Each epoch trained on <mark class="c2">265 of 1,060 pairs</mark>, and evaluation scored 15 of 119.</p>
+      </article>
+      <article>
+        <h3>The target speech was never included</h3>
+        <pre><code>{"role": "1", "content": [
+    {"type": "text", "text": tgt["transcription"]}
+]}</code></pre>
+        <p>Each pair held context audio and a target sentence, but the target’s audio was left out. The model only learned from the context clips, so <mark class="c2">half the recordings</mark> never reached it.</p>
+      </article>
+    </div>
+    <div class="prose"><p>Neither bug raised an error. Loss was logged, checkpoints saved and the charts looked normal.</p></div>
+  </section>
+
+  <section>
+    <h2>What I’d do next</h2>
+    <ol class="steps">
+      <li><strong>Overfit ten clips first.</strong> If the model can’t memorize ten sentences, the pipeline is broken. This should come before any full run.</li>
+      <li><strong>Fix both bugs and repeat the same run.</strong> Changing nothing else shows how much of the failure was mine.</li>
+      <li><strong>Evaluate on more than five sentences.</strong> Use a held-out set, fixed seeds and a native listener alongside Whisper.</li>
+      <li><strong>Then test scale.</strong> Try 5,000 to 10,000 samples, a higher LoRA rank that includes the MLP layers, and a multilingual base model, one change at a time.</li>
+    </ol>
+    <div class="prose"><p class="lesson">A training run that finishes isn’t proof that it trained on what you think it did. Check what reaches the model before you explain what it learned.</p></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><a href="./">Naman Khurpia</a></p>
+  <p><a href="https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi">Code</a> <a href="mailto:namankhurpia2@gmail.com">Email</a></p>
+</footer>
+</body>
+</html>

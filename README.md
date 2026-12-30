@@ -1,6 +1,7 @@
 # namankhurpia.github.io
-This repository contains my professional resume, links to my blog and designs available on about section. Feel free to contact for any team projects.
 
-hosted and accessible at http://namank.xyz
+Portfolio of Naman Khurpia, Applied AI Engineer and Machine Learning Engineer.
 
-![alt text](https://raw.githubusercontent.com/namankhurpia/namankhurpia.github.io/master/naman.PNG)
+Live at https://namankhurpia.github.io/
+
+Plain HTML and CSS, no build step. When you update `index.html`, update `llms.txt` and the JSON-LD block to match.

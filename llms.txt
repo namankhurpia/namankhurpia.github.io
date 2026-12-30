@@ -1,0 +1,73 @@
+# Naman Khurpia
+
+> Applied AI Engineer and Machine Learning Engineer in San Jose, California (San Francisco Bay Area). Senior Data Scientist at Ushur. 5+ years building production ML and LLM systems: document intelligence, retrieval-augmented generation (RAG), AI agents, voice agents, fine-tuning and LLM evaluation. MS in Computer Science, University at Buffalo. Published NLP researcher.
+
+Areas of work: applied AI engineering, machine learning engineering, LLM engineering, NLP.
+
+## Links
+
+- [Website](https://namankhurpia.github.io/)
+- [Resume (PDF)](https://namankhurpia.github.io/Naman-Khurpia-Resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/namankhurpia/)
+- [GitHub](https://github.com/namankhurpia)
+- Email: namankhurpia2@gmail.com
+
+## Experience
+
+### Ushur (Santa Clara, CA)
+Positions: Senior Data Scientist (February 2026 – present); AI Engineer (started September 2024).
+- Built a document extraction framework using agentic workflows, fine-tuned LLMs, vision-language models, OCR and quantized models. 95% extraction accuracy across 1,200 insurance entities, measured against ground truth that third-party customers curated by hand through human-in-the-loop review. Coverage: long-term and short-term disability, dental, vision, accident, basic and voluntary life, AD&D, hospital indemnity, critical illness.
+- Built stateful conversational agents with short-term and long-term memory using LangChain, LangGraph, Pydantic structured outputs and Langfuse tracing.
+- Developed a real-time voice agent that handles inbound calls and executes tasks through the Model Context Protocol (MCP).
+- Built a retrieval model for AI agents with a custom in-context chunking strategy, and a customer-facing RAG assistant with custom guardrails.
+- Evaluates LLMs with log-probability analysis, LLM-as-a-judge, rank consistency, response entropy and retrieval benchmarks.
+- Led a customer-facing data science role, turning business requirements into AI and ML deliverables.
+
+### Inpleo, Machine Learning Engineer (March 2024 – June 2024, Pittsburgh, PA)
+- Trained a LayoutLMv3 document OCR model with PyTorch Lightning on multiple GPUs, with Kafka ingestion.
+- Fine-tuned LLMs for entity classification, improving label accuracy over heuristic baselines, and for OCR correction.
+
+### Eitacies, Machine Learning Engineer Intern (August 2023 – January 2024, Santa Clara, CA)
+- Developed an NLP model to detect racial discrimination in video, used with a real-time pipeline. Added emotion recognition with OpenCV.
+
+### Tata Consultancy Services, System Engineer, Machine Learning (January 2020 – July 2022, Bangalore, India)
+- Led design and development of an NLP fraud detection system for user transactions.
+- Trained an RNN for COBOL to Java Spring conversion on a 10-million-line codebase: 68% accuracy, the highest on the team's internal benchmark.
+- Worked on Western Union payment services covering 100+ countries and about 1 million transactions a day.
+
+## Case study
+
+- [I tried to teach a speech model Hindi. It didn’t learn.](https://namankhurpia.github.io/hindi-speech-model.html): Problem, pipeline, measurement and failure analysis of a LoRA fine-tune of Sesame CSM-1B on a single GPU.
+
+## Projects
+
+- [Fine-tuning Sesame CSM-1B for Hindi](https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi): End-to-end LoRA pipeline for a 1.7B-parameter speech model, training 3.4M parameters on a single GPU, with Whisper-based evaluation. The run did not learn Hindi. [Case study](https://namankhurpia.github.io/hindi-speech-model.html): evaluation loss moved 0.56% over 15 epochs, word error rate was 111% before and 105% after, and a code review found two data-pipeline bugs.
+- [Insight Engine](https://github.com/namankhurpia/Search-Engine-Tool-MCP): Web-research endpoint that returns clean, cited JSON to LLM agents.
+- [Easy OpenAI](https://github.com/namankhurpia/Easy-open-ai): Open-source Java library for the OpenAI API, published on Maven Central, with async, multithreaded and multi-key calls.
+- [AdmitWise](https://github.com/namankhurpia/AdmitWise): Admissions platform that evaluates and ranks applicants with transformer models.
+- [Clickbait spoiler detection](https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP): Master's project using RoBERTa, DistilBERT and Sentence Transformers; 73% accuracy.
+
+## Publications
+
+- [Analysis of Machine Code Using Natural Language Processing](https://ieeexplore.ieee.org/document/9719478), IEEE ICISSGT 2021. Sole author.
+- [Simulation of MD Using OpenMP and OpenMP–SIMD](https://doi.org/10.1007/978-981-15-4308-1_40), Springer, Advances in Fluid Dynamics, 2020. First author.
+
+## Skills
+
+- LLM systems: RAG, AI agents, MCP, LangChain, LangGraph, vector search, guardrails, prompt engineering, structured outputs
+- Models and training: PyTorch, PyTorch Lightning, TensorFlow, Transformers, LoRA, QLoRA, quantization, multi-GPU training, Hydra
+- Evaluation: Langfuse, LLM-as-a-judge, log-probability analysis, retrieval benchmarks
+- Infrastructure: AWS, AWS Bedrock, Azure, Docker, Kafka, Groq
+- Languages: Python, Java, TypeScript, JavaScript
+
+## Education
+
+- MS, Computer Science and Engineering, University at Buffalo (SUNY), January 2024. GPA 3.83/4.
+- BTech, Computer Science and Engineering, Vellore Institute of Technology, June 2020. GPA 8.49/10.
+
+## Awards
+
+- Ushur hackathon winner, for a real-time voice agent.
+- OpenAI award for 10 billion API tokens, a team milestone driven by Ushur's document extraction and conversational AI.
+- Mentor, Grace Hopper Conference, 2023.
+- First prize, MLH Local Hack Day, 2018.

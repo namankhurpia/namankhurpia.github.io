@@ -1,1568 +1,251 @@
 ﻿<!DOCTYPE html>
-<!--[if lt IE 8 ]><html class="no-js ie ie7" lang="en"> <![endif]-->
-<!--[if IE 8 ]><html class="no-js ie ie8" lang="en"> <![endif]-->
-<!--[if (gte IE 8)|!(IE)]><!--><html class="no-js" lang="en"> <!--<![endif]-->
+<html lang="en">
 <head>
-
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-
-   <!--- Basic Page Needs
-   ================================================== -->
-   <meta charset="utf-8">
-	<title>Naman Khurpia</title>
-	<meta name="description" content="">
-	<meta name="author" content="">
-
-   <!-- Mobile Specific Metas
-   ================================================== -->
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-	<!-- CSS
-    ================================================== -->
-   <link rel="stylesheet" href="css/default.css">
-	<link rel="stylesheet" href="css/layout.css">
-   <link rel="stylesheet" href="css/media-queries.css">
-   <link rel="stylesheet" href="css/magnific-popup.css">
-
-   <!-- Script
-   ================================================== -->
-	<script src="js/modernizr.js"></script>
-
-   <!-- Favicons
-	================================================== -->
-	<link rel="shortcut icon" href="favicon.png" >
-	     <style type="text/css">
-      
-          @font-face {
-    font-family: 'sf_pro_displayheavy';
-    src: url('sfprodisplay-heavy-webfont.woff2') format('woff2'),
-         url('sfprodisplay-heavy-webfont.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naman Khurpia | Applied AI Engineer &amp; Machine Learning Engineer</title>
+<meta name="description" content="Naman Khurpia is an Applied AI and Machine Learning Engineer in the San Francisco Bay Area with 5+ years building production LLM systems: document extraction, RAG, AI agents, fine-tuning and LLM evaluation.">
+<meta name="author" content="Naman Khurpia">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://namankhurpia.github.io/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text profile for LLMs">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Naman Khurpia | Applied AI Engineer &amp; ML Engineer">
+<meta property="og:description" content="Production LLM systems: document extraction, RAG, AI agents, fine-tuning and evaluation.">
+<meta property="og:url" content="https://namankhurpia.github.io/">
+<meta property="og:image" content="https://namankhurpia.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://namankhurpia.github.io/",
+  "dateModified": "2026-12-30",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://namankhurpia.github.io/#naman",
+    "name": "Naman Khurpia",
+    "url": "https://namankhurpia.github.io/",
+    "email": "mailto:namankhurpia2@gmail.com",
+    "jobTitle": "Senior Data Scientist",
+    "description": "Applied AI and Machine Learning Engineer with 5+ years of experience building production ML and LLM systems across document intelligence, RAG, conversational AI and workflow automation.",
+    "worksFor": {"@type": "Organization", "name": "Ushur"},
+    "homeLocation": {"@type": "Place", "name": "San Jose, California, United States"},
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "University at Buffalo, The State University of New York"},
+      {"@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology"}
+    ],
+    "knowsAbout": ["Large language models", "Retrieval-augmented generation", "AI agents", "LLM evaluation", "Fine-tuning", "LoRA and QLoRA", "Quantization", "Document intelligence", "OCR", "Natural language processing", "Model Context Protocol", "LangGraph", "PyTorch", "Multi-GPU training", "AWS Bedrock"],
+    "sameAs": ["https://www.linkedin.com/in/namankhurpia/", "https://github.com/namankhurpia", "https://leetcode.com/namankhurpia2/"]
+  }
 }
-
-@font-face {
-    font-family: 'sf_pro_displaybold';
-    src: url('sfprodisplay-bold-webfont.woff2') format('woff2'),
-         url('sfprodisplay-bold-webfont.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-
-}
-
-@font-face {
-    font-family: 'sf_pro_displayregular';
-    src: url('sfprodisplay-regular-webfont.woff2') format('woff2'),
-         url('sfprodisplay-regular-webfont.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-
-}
-
-
-
-   </style>
-		   
-
+</script>
 </head>
-
 <body>
-
-   
-
-   <!-- Header
-   ================================================== -->
-   <header id="home">
-
-      <nav id="nav-wrap">
-
-         <a class="mobile-btn" href="#nav-wrap" title="Show navigation">Show navigation</a>
-	      <a class="mobile-btn" href="#" title="Hide navigation">Hide navigation</a>
-
-         <ul id="nav" class="nav">
-            <li class="current"><a class="smoothscroll" href="#home">Home</a></li>
-            <li><a class="smoothscroll" href="#about">About</a></li>
-	         <li><a class="smoothscroll" href="#resume">Experience</a></li>
-            
-            <li><a class="smoothscroll" href="#projects">Projects</a></li>
-            <li><a class="smoothscroll" href="#achievements">Achievements</a></li>
-            <li><a class="smoothscroll" href="#contact">Contact</a></li>
-         </ul> <!-- end #nav -->
-
-      </nav> <!-- end #nav-wrap -->
-
-      <style>
-         .custom-paragraph {
-             color: #303030;
-             font-size: 43px;
-         }
-     
-         @media screen and (max-width: 600px) {
-             .custom-paragraph {
-                 font-size: 30px; /* Decrease font size for smaller screens */
-             }
-         }
-     </style>
-
-      <div class="row banner">
-         <div class="banner-text">
-            <div id="side_shift">
-            <p style="color:#303030;  font-size: 7.5rem; font-family: sf_pro_displaybold; padding-bottom: 10px; ">Hi there,</p>
-            <p class="custom-paragraph">I am Naman Khurpia</p>
-		    <n>AI Agents | Machine Learning Engineer | Developer </n>
-          <p class="info">Working with LLMs and building intelligent agents</p>
-            </div>
-        
-
-         </div>
-      </div>
-
-
-      <p class="scrolldown">
-         <a class="smoothscroll" href="#about"><i class="icon-down-circle"></i></a>
-      </p>
-
-   </header> <!-- Header End -->
-
-   
-   <!-- About Section
-   ================================================== -->
-   <section id="about">
-
-      <div class="row">
-
-         <div class="three columns">
-
-            <!--
-            <img class="profile-pic"  src="images/profilepic.png" alt="" />
--->
-         </div>
-
-         <div class="nine columns main-col">
-
-            <h2>About Me</h2>
-
-            <p>Hello! I'm Naman, an AI Engineer at Ushur specializing in building intelligent systems from the ground up. I'm a graduate student (Masters) in Computer Science from University at Buffalo with a deep passion for AI agents, LLM evaluation, and cutting-edge research in the field of artificial intelligence.
-               <br><br>
-               I excel at <strong>AI agent development and evaluation</strong>, with extensive experience in fine-tuning both open-source and closed-source LLMs. My research focuses on pioneering evaluation methodologies using logit-based statistical methods, integrating techniques like LLM-as-a-Judge, Rank Consistency, and Response Entropy to benchmark hallucination rates and factual grounding.
-               <br><br>
-               I have <strong>5+ years</strong> of industry experience developing intelligent systems, with expertise in Retrieval-Augmented Generation (RAG), Memory-Controlled Prompting (MCP), and building production-ready AI workflows. I'm comfortable programming in any language and believe the future of intelligent agents lies at the intersection of retrieval precision, prompt-free reasoning, and memory-aware computation.
-               
-               </p>
-
-            <div class="row">
-
-               <div class="columns contact-details">
-
-                  <h2>Contact Details</h2>
-                  <p class="address">
-						   <span>Naman Khurpia</span><br>
-                     <span>namankhurpia2@gmail.com <br>+1 716 259 5818 <br>
-                        <a href = "https://suchadummyprogrammer.blogspot.com">Read Blog (25k+ Views)</a>
-                        </span><br>
-                     <a href = "https://in.linkedin.com/in/naman-khurpia-61014373">Say Hi on LinkedIn</a>
-
-                    
-
-					   </p>
-
-               </div>
-
-               
-
-
-               <div class="columns download">
-                  <p>
-                     <a href="../images/Naman Resume.pdf" class="button"><i class="download"></i>Download Resume</a>
-
-                     <a href="https://leetcode.com/namankhurpia2/" target="_blank" class="button"><i class="download"></i>Leetcode</a>
-                     <a href="https://uplabs.com/namankhurpia2" target="_blank" class="button"><i class="download"></i>View Product Designs</a>
-                     <a href="https://github.com/namankhurpia" target="_blank" class="button"><i class="download"></i>Github</a>
-                     
-                  </p>
-               </div>
-
-            </div> <!-- end row -->
-
-
-            <div class="icon-container" >
-               <img  class="icon" src="https://img.shields.io/badge/Spring_Boot-F2F4F9?style=for-the-badge&logo=spring-boot" />
-               <img class="icon" src="https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=blue" />
-   
-               <img class="icon" src="https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&logo=android-studio&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-               <img class="icon" src="https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/Amazon_AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/apache_maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/Kotlin-0095D5?&style=for-the-badge&logo=kotlin&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
-               <img class="icon" src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E" />
-               <img class="icon" src="https://img.shields.io/badge/Adobe%20XD-470137?style=for-the-badge&logo=Adobe%20XD&logoColor=#FF61F6" />
-            </div>
-
-         </div> <!-- end .main-col -->
-
-
-         
-
-      </div>
-
-   </section> <!-- About Section End-->
-
-
-   <!-- Resume Section
-   ================================================== -->
-   <section id="resume">
-
-      <!-- Education
-      ----------------------------------------------- -->
-      
-
-
-      <!-- Work
-      ----------------------------------------------- -->
-<section id="experience">
-
-      <!-- Education
-      ----------------------------------------------- -->
-      <div class="row experience">
-
-         <div class="three columns header-col">
-            <h1><span>Experience</span></h1>
-         </div>
-
-         <div class="nine columns main-col">
-
-
-             <!--start-->
-
-             <div class="row item">
-
-               <div class="twelve columns">
-
-                  
-		       <h3>Ushur</h3>
-                  <p class="info">AI Engineer <span>&bull;</span> <em class="date">September 2024 -  Present   (FullTime)</em></p>
-                  <div style="font-size: 12px; ">
-		      <p class="job-description">• Engineered a Retrieval Model for AI Agents from scratch with a novel in-context chunking strategy — boosting relevance across long-context queries.</p>
-            <p class="job-description">• Designed a custom algorithm to extract key–value pairs from unstructured documents, which now powers real-time quoting for Insurance contracts.</p>
-            <p class="job-description">• Fine-tuned a LLaMA model to generate structured responses autonomously — no prompting required — using minimal supervision and internal feedback loops.</p>
-            <p class="job-description">• Pioneered evaluation of LLMs using logit-based statistical methods, integrating techniques like LLM-as-a-Judge, Rank Consistency, and Response Entropy to benchmark hallucination rates and factual grounding.</p>
-            <p class="job-description">• Always experimenting with tools like RAG, DeepEval, phi-3, and vector search hybrids to push the boundaries of intelligent agent capabilities.</p>
-         </div>
-		       
-		        <div class="rounded-box">LLaMA</div>
-             <div class="rounded-box">RAG</div>
-             <div class="rounded-box">MCP</div>
-             <div class="rounded-box">DeepEval</div>
-             <div class="rounded-box">phi-3</div>
-             <div class="rounded-box">Vector Search</div>
-             <div class="rounded-box">LLM-as-a-Judge</div>
-             <div class="rounded-box">Fine-tuning</div>
-         
-
-                   
-		       <br><br>
-
-               </div>
-
-            </div> <!-- item end -->
-
-
-            <!--start-->
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  
-		       <h3>Inpleo LLC</h3>
-                  <p class="info">Machine Learning Engineer <span>&bull;</span> <em class="date">March 2024 -  September 2024   (FullTime)</em></p>
-                  <div style="font-size: 12px; ">
-		      <p class="job-description">• Engineered a high-throughput OCR pipeline using LayoutLMV3 and PyTorch Lightning, optimized for multi-GPU training to process massive document datasets while managing memory constraints.</p>
-            <p class="job-description">• Architected a scalable data ingestion system with Apache Kafka, setting up new topics and brokers to handle high-volume, real-time data streams for the OCR model.</p>
-            <p class="job-description">• Fine-tuned a custom language model to perform post-OCR validation and correction, automatically identifying and rectifying inaccuracies to ensure high-fidelity data extraction.</p>
-         </div>
-		       
-		        <div class="rounded-box">Python</div>
-             <div class="rounded-box">LayoutLMV3</div>
-             <div class="rounded-box">PyTorch Lightning</div>
-             <div class="rounded-box">Kafka</div>
-             <div class="rounded-box">Multi-GPU</div>
-             <div class="rounded-box">OCR</div>
-             <div class="rounded-box">Fine-tuning</div>
-         
-
-                   
-		       <br><br>
-
-               </div>
-
-            </div> <!-- item end -->
-
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  
-		       <h3>Eitacies Inc</h3>
-                  <p class="info">Machine Learning Engineer Intern<span>&bull;</span> <em class="date">Aug 2023 -  February 2024   (Internship)</em></p>
-                  <div style="font-size: 12px; ">
-		      <p class="job-description">• Engineered a multi-modal deep learning framework to detect subtle instances of racial bias in text, speech, and video content. The model utilized a hybrid attention mechanism with Bi-LSTMs and Transformer encoders, achieving 87% accuracy while minimizing false positives on a highly nuanced, custom-built dataset.</p>
-            <p class="job-description">• Integrated facial emotion recognition using OpenCV as a key feature for the multi-modal bias detection system, improving context understanding in video analysis.</p>
-            <p class="job-description">• Implemented a few-shot learning pipeline with GPT-3 and multi-threaded calls to the OpenAI Moderation API to establish a robust baseline and augment training data for hard-to-classify examples of implicit bias.</p>
-         </div>
-		       
-		        <div class="rounded-box">Python</div>
-             <div class="rounded-box">Transformers (encoder & decoders)</div>
-             <div class="rounded-box">LSTM</div>
-             <div class="rounded-box">Bi-LSTM</div>
-             <div class="rounded-box">GPT-3</div>
-             <div class="rounded-box">OpenCV</div>
-             <div class="rounded-box">Huggingface</div>
-
-                   
-		       <br><br>
-
-               </div>
-
-            </div> <!-- item end -->
-
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  
-		       <h3>OneDataShare</h3>
-                  <p class="info">Research Assistant <span>&bull;</span> <em class="date">January 2023 -  May 2023   (Cloud Developer)</em></p>
-                  <div style="font-size: 12px; ">
-		      <p class="job-description">• Collaborated at Transfer Scheduler, facilitating transfer of terabytes of data from Google Drive, S3using Kafka and RabbitMQ.</p>
-            <p class="job-description">• Implemented PKI secrets engine using Vault, enabling token management with fine grained ACL policies..</p>
-         </div>
-			       
-			      
-		
-		       
-		       
-             <div class="rounded-box">Java - Spring Boot</div>
-             <div class="rounded-box">Vault</div>
-             <div class="rounded-box">Kafka</div>
-             <div class="rounded-box">RabbitMQ</div>
-             <div class="rounded-box">AWS</div>
-             <div class="rounded-box">Docker</div>
-             <div class="rounded-box">Git</div>
-                   
-		       <br><br>
-
-               </div>
-
-            </div> <!-- item end -->
-		 
-		 
-	<div class="row item">
-
-               <div class="twelve columns">
-
-                  
-		       <h3>Tata Consultancy Services - Digital </h3>
-                  <p class="info"> Cloud Engineer - Spring Boot Microservices Angular Developer<span>&bull;</span> <em class="date">Aug 2020 -  July 2022   (Fulltime)</em></p>
-                  <div style="font-size: 12px; ">
-		      <p class="job-description">• Developed an NLP model to optimally convert code from one syntax to another, finding ambiguities and resolution, Achieved an accuracy of 88% for Cobol to Java for over 10 million lines of code.</p>
-            <p class="job-description">• Invented a script to map and create all different variables, removed multiple duplicated variables in project code.</p>
-            <p class="job-description">• Migrated Western Union's money transfer solution from Cobol to Spring Java Microservice, re-designed and designed architecture of WillCallStore (WCSTOX) program's solution by collaborating with 10+ teams, transactions from 50+ countries.</p>
-            <p class="job-description">• Developed WCSTOX Program from scratch, validates and stores all money order records in postgres and connecting data-stream Kafka, managing configurations of multiple Kafka topics, Devised common encryption layer for all user sensitive data.</p>
-            <p class="job-description">• Steered team of 10 new developers and resolved task of stitching code piece by piece, reporting to higher management.</p>
-            </div>
-			       
-			
-		
-		       <div class="rounded-box">Java - Spring Boot</div>
-             <div class="rounded-box"> Angular 11</div>
-             <div class="rounded-box">Kafka</div>
-             <div class="rounded-box">Redis</div>
-             <div class="rounded-box">Jenkins</div>
-             <div class="rounded-box"> AWS - Cloudwatch Logs</div>
-             <div class="rounded-box">AWS - ElasticBeanStalk</div>
-             <div class="rounded-box">Javascript</div>
-             <div class="rounded-box">Typescript</div>
-             <div class="rounded-box">SonarQube</div>
-             <div class="rounded-box">Docker</div>
-             <div class="rounded-box">Git</div>
-
-		       <br><br>
-
-               </div>
-
-            </div> <!-- item end -->
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  
-		       <h3>Tata Consultancy Services - Digital (Internship)</h3>
-                  <p class="info">Cloud Engineer Intern<span>&bull;</span> <em class="date">13 Jan 2020 to 15 May 2020     (Paid Internship)</em></p>
-		       <p class="job-description">Worked at CMA (Cloud Microservices Apification), building a large scale solution for a global enterprise, with server side load balancing </p>
-
-                     <div class="rounded-box">Java - Spring Boot</div>
-                    <div class="rounded-box"> Angular 11</div>
-                    <div class="rounded-box">Kafka</div>
-                    <div class="rounded-box">Redis</div>
-                    <div class="rounded-box">Jenkins</div>
-                    <div class="rounded-box"> AWS - Cloudwatch Logs</div>
-                    <div class="rounded-box">AWS - ElasticBeanStalk</div>
-                    <div class="rounded-box">Javascript</div>
-                    <div class="rounded-box">Typescript</div>
-                    <div class="rounded-box">SonarQube</div>
-                    <div class="rounded-box">Docker</div>
-                    <div class="rounded-box">Git</div>
-
-               </div>
-
-            </div> <!-- item end -->
-<br>
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                   <h3>Infotek Solutions- Bhopal</h3>
-                  <p class="info">Android Developer<span>&bull;</span> <em class="date">4 April 2019 to 4 June 2020     (Paid Internship)</em></p>
-
-              <div class="rounded-box">Java - Android Native</div>
-              <div class="rounded-box">Firebase</div>
-              <div class="rounded-box">XCode</div>
-              <div class="rounded-box">Cocoapods</div>
-              <div class="rounded-box">Docker</div>
-              <div class="rounded-box">Deployments</div>
-              <div class="rounded-box">Git</div>
-
-              
-
-               </div>
-
-            </div> <!-- item end -->
-            <br>
-         </div> <!-- main-col end -->
-
-      </div> <!-- End Education -->
-
-
-<hr>
-	
-	
-	<!-- new -->
-	
-	<div class="row education">
-
-         <div class="three columns header-col">
-            <h1><span>Education</span></h1>
-         </div>
-
-         <div class="nine columns main-col">
-
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  <h3>State Univeristy of New York at Buffalo</h3>
-                  <p class="info">Masters of Science in Computer Science (specialization in AI)<span>&bull;</span> <em class="date">Expected - Dec 2023</em></p>
-
-                  <p class="job-description">
-                   CGPA - 3.83/4
-                   <br>
-                   Subjects done : 
-                   Analysis of Algorithms, Natural Language Processing, Data Intensive Computing, Independent Study
-                   ,Reinforcement Learning
-                   ,Introduction to Machine Learning
-                   ,Modern Network Concepts
-                  </p>
-
-               </div>
-
-            </div> <!-- item end -->
-            <br>
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  <h3>Vellore Institute of technology</h3>
-                  <p class="info" >Bachelor in Technology <span>&bull;</span> <em class="date">June 2020</em></p>
-                  <p class="job-description">CGPA - 8.49 out of 10 <br> Top 5% of class in Objected Oriented Programming Courses and Java</p>
-                 
-
-               </div>
-
-            </div> <!-- item end -->
-            <br>
-
-            <div class="row item">
-
-               <div class="twelve columns">
-
-                  <h3>Sagar Public School</h3>
-                  <p class="info">Class 12th <span>&bull;</span> <em class="date">April 2016</em></p>
-
-                  <p class="job-description">
-                  Heigher Secondary ( CBSE ) - 89% 
-                  </p>
-
-               </div>
-
-            </div> <!-- item end -->
-
-         </div> <!-- main-col end -->
-
-      </div> <!-- End Education -->
-	
-	<!-- new -->
-            
-
-      
-
-   </section> <!-- Resume Section End-->
-
-
-   <!-- Portfolio Section
-   ================================================== -->
-   <section id="projects">
-      
-
-      <h1>Check Out Some of My Works.</h1>
-  
-      <div class="nextnext">
-      <div class="project-section">
-  
-          <div class="project-details">
-            <h2>AdmitWise ( College Admissions portal for Universities )</h2>
-            <div class="sidebyside">
-              
-              <button onclick="" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">View Code <i class="fa fa-github"></i></button>
-              <button onclick="window.open('https://www.uplabs.com/posts/admitwise-college-admissions-portal', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-            </div>
-            
-              
-              <p>
-                  Created an Admissions portal where we evaluated profiles to analyze applicant's documents like Resume, SOP, test scores and ranking them. Currently, being developed for School of Engineering and School of Management, processing application data in batches and gaining insights.
-              </p>
-              <p style="font-size: 12px;" class="info">Currently guided by Prof Jinjun Xiong at University at Buffalo (August 2023 - present)</p>
-  
-              
-              
-              <div class="rounded-box">Python - NLP</div>
-              <div class="rounded-box">React JS</div>
-              <div class="rounded-box">Spring Boot</div>
-              <div class="rounded-box">MVC Architecture</div>
-              
-              <div class="rounded-box">LSTM</div>
-              <div class="rounded-box">Large DiBERTA (trained on our custom data) </div>
-              <div class="rounded-box">GPT-3.5 turbo API</div>
-  
-          </div>
-  
-          <div class="project-image">
-              <img src="./images/portfolio/admitwise.png" alt="Project Image">
-          </div>
-         
-         
-         </div>
-         </div>
-
-
-          <br>
-<!--  Project Content Start -->
-          <div class="nextnext">
-            <div class="project-section">
-        
-                <div class="project-details">
-                  <h2>EasyOpenAI  - OpenAI API Build Tools</h2>
-                  <div class="sidebyside">
-                     
-                     <button onclick="window.open('https://github.com/namankhurpia/OpenAI-api-java', '_blank');" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">View Code <i class="fa fa-github"></i></button>
-                     <button onclick="window.open('https://central.sonatype.com/artifact/io.github.namankhurpia/easyopenai', '_blank');" style="font-size:18px; height:50px; width:260px;" >View Maven repository</button>
-                   
-                  </div>
-                   
-                    <p>
-                     
-                     Designed Maven and Gradle build tools for Chatting, Moderation - OpenAI API, enabling asynchronous calling of all endpoints,
-                      Implemented multithreading support for Java. Featured APIs are - Chatting API (With my own documentation), 
-                      Moderation API (with my own documentation) and Completion API.  
-			 This Java library provides a convenient way to interact with OpenAI's API for both Moderation and Chat Completion and many more. The library encapsulates the necessary details, making it easy to integrate OpenAI's powerful models into your Java applications.   
-                  </p>
-                  
-                    <p style="font-size: 12px;" class="info">Launched and made code open sourced (March 2023 - present)</p>
-        
-                    <div class="rounded-box">Java (Multithreading)</div>
-                    <div class="rounded-box">MVC Architecture</div>
-                    <div class="rounded-box">Spring Boot</div>
-                    <div class="rounded-box">Maven</div>
-                    <div class="rounded-box">Gradle</div>
-                    
-        
-                </div>
-        
-                <div class="project-image">
-                    <img src="./images/portfolio/buildtools.png" alt="Project Image">
-                </div>
-               </div>
-            </div>
-
-  <!--  Project Content end -->
-  <br>
-  <!--  Project Content Start -->
-  <div class="nextnext">
-   <div class="project-section">
-
-       <div class="project-details">
-         <h2>Dall E Client App</h2>
-         <div class="sidebyside">
-            
-            <button onclick="window.open('https://github.com/namankhurpia/Dall-E-2-Client', '_blank');" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">View Code <i class="fa fa-github"></i></button>
-            <button onclick="window.open('https://www.uplabs.com/posts/dall-e-2-client', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-            
-         </div>
-          
-           <p>
-            
-            
-            An open-sourced Android App that allows content creators to generate images using OpenAI's - Dall-E API and post on social media, developed within 2 days following the launch of APIs.
-            OpenAI's Dall E and Moderation API to check if the input text violates the OpenAi policy and generate image.
-            
-         </p>
-         
-           <p style="font-size: 12px;" class="info">Launched and made code open sourced (March 2023 - May 2023)</p>
-
-           <div class="rounded-box">Android (Native)</div>
-           <div class="rounded-box">OpenAI API</div>
-           <div class="rounded-box">MVC Architecture</div>
-           <div class="rounded-box">Figma</div>
-          
-
-       </div>
-
-       <div class="project-image">
-           <img src="./images/portfolio/dalle.png" alt="Project Image">
-       </div>
-      </div>
-   </div>
-
-<!--  Project Content end -->
-<br>
-          <!-- Second Project Content Start -->
-         <div class="nextnext">
-      <div class="project-section">
-  
-          <div class="project-details">
-            <h2>Scan JD (Scan Job Description)</h2>
-            <div class="sidebyside">
-               
-               <button onclick="" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">View Code <i class="fa fa-github"></i></button>
-               <button onclick="window.open('https://www.uplabs.com/posts/scan-jd-chrome-extension', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-             
-            </div>
-             
-              <p>
-                  Chrome extension that allows LinkedIn users to list out important details about the job. (sponsorship availability, minimum experience, key skills required for job)
-              </p>
-              <p style="font-size: 12px;" class="info">Launched and made code open sourced (Jan 2023 - May 2023)</p>
-  
-              <div class="rounded-box">Javascript</div>
-              <div class="rounded-box">React JS</div>
-              <div class="rounded-box">Node JS</div>
-              
-              <div class="rounded-box">Python - NLP</div>
-              <div class="rounded-box">LinkedIn API</div>
-              <div class="rounded-box">Large DiBERTA</div>
-              <div class="rounded-box">BERT</div>
-              <div class="rounded-box">GPT-3.5 turbo API (multithreaded)</div>
-              <div class="rounded-box">MVC Architecture</div>
-  
-          </div>
-  
-          <div class="project-image">
-              <img src="./images/portfolio/scanjd.png" alt="Project Image">
-          </div>
-         </div>
-      </div>
-          <!-- Second Project Content End -->
-          <br>
-         <!-- Third Project Content Start -->
-         <div class="nextnext">
-            <div class="project-section">
-        
-                <div class="project-details">
-                  <h2>Order ( Restaurant order management system )</h2>
-                  <div class="sidebyside">
-                     
-                     <button onclick="" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">View Code <i class="fa fa-github"></i></button>
-                     <button onclick="window.open('https://www.uplabs.com/posts/restaurant-booking-via-qr', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-                   
-                  </div>
-                   
-                    <p>
-                     Food order app in Restaurant, allows management of ordering food, from table to kitchen. QR based ordering system - for customers (User and restaurant owner)
-                     Developed an Android app for customers that allows placing order, make payments, reserve tables. 
-                     Another android app for kitchen staff where they can see the items ordered and mark them as served.
-                  
-                  </p>
-                    <p style="font-size: 12px;" class="info">Launched and made code open sourced (January 2022 - June 2022)</p>
-        
-                    <div class="rounded-box">Android Native</div>
-                    <div class="rounded-box">Spring Boot</div>
-                    <div class="rounded-box">React JS</div>
-                    <div class="rounded-box">AWS</div>
-                    <div class="rounded-box">MVC Architecture</div>
-                    <div class="rounded-box">Jenkins</div>
-                    
-        
-                </div>
-        
-                <div class="project-image">
-                    <img src="./images/portfolio/order.png" alt="Project Image">
-                </div>
-               </div>
-            </div>
-            
-            <!-- Third Project Content End -->
-            <br>
-
-            <!-- fourth Project Content Start -->
-         <div class="nextnext">
-            <div class="project-section">
-        
-                <div class="project-details">
-                  <h2>Coneato ( Hypercasual Android Game )</h2>
-                  <div class="sidebyside">
-                     
-                     <button onclick="window.open('https://play.google.com/store/apps/details?id=com.namankhurpia.tictactoethree&hl=en_US&gl=US', '_blank');" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">Playstore <i class="fa fa-github"></i></button>
-                     <button onclick="window.open('https://play.google.com/store/apps/details?id=com.namankhurpia.tictactoethree&hl=en_US&gl=US', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-                   
-                  </div>
-                   
-                    <p>
-                     Coneato is an Advanced version of our traditional XO, Coneato works on Machine Learning prediction algorithm (regression) and using reinforcement learning techniques, we have evaluated the outcomes.
-                  
-                  </p>
-                    <p style="font-size: 12px;" class="info">Launched and made code open sourced (January 2020 - June 2020)</p>
-        
-                    <div class="rounded-box">Android Native</div>
-                    <div class="rounded-box">Python</div>
-                    <div class="rounded-box">Flask</div>
-                    <div class="rounded-box">AWS</div>
-                    <div class="rounded-box">MVC Architecture</div>
-                    
-                    
-        
-                </div>
-        
-                <div class="project-image">
-                    <img src="./images/portfolio/coneato.png" alt="Project Image">
-                </div>
-               </div>
-            </div>
-            
-            <!-- fourth Project Content End -->
-            <br>
-
-            <!-- fifth Project Content Start -->
-         <div class="nextnext">
-            <div class="project-section">
-        
-                <div class="project-details">
-                  <h2>Paper VIT ( Question paper supplier for VIT University )</h2>
-                  <div class="sidebyside">
-                     
-                     <button onclick="window.open('https://play.google.com/store/apps/details?id=com.namankhurpia.paper&hl=en_US&gl=US', '_blank');" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">Playstore <i class="fa fa-github"></i></button>
-                     <button onclick="window.open('https://www.uplabs.com/posts/paper-vit-question-paper-app', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-                   
-                  </div>
-                   
-                    <p>
-                     Paper VIT is a question paper supplier app that allows student to view/ donate previous years question papers.
-                  </p>
-                    <p style="font-size: 12px;" class="info">Launched and made code open sourced (January 2018 - June 2018)</p>
-        
-                    <div class="rounded-box">Android Native</div>
-                    <div class="rounded-box">Flask</div>
-                    <div class="rounded-box">Django - Backend</div>
-                    <div class="rounded-box">MVC Architecture</div>
-                    
-                    
-                    
-        
-                </div>
-        
-                <div class="project-image">
-                    <img src="./images/portfolio/paper.png" alt="Project Image">
-                </div>
-               </div>
-            </div>
-            
-            <!-- fifth Project Content End -->
-            <br>
-
-             <!-- sixth Project Content Start -->
-         <div class="nextnext">
-            <div class="project-section">
-        
-                <div class="project-details">
-                  <h2>Easy ED ( Easy Education - Learn with Augumented Reality )</h2>
-                  <div class="sidebyside">
-                     
-                     <button onclick="window.open('https://github.com/namankhurpia/Easy-Ed', '_blank');" style="margin-right: 10px; font-size:18px; height:50px; width:160px;">Github <i class="fa fa-github"></i></button>
-                     <button onclick="window.open('https://www.uplabs.com/posts/easy-ed', '_blank');" style="font-size:18px; height:50px; width:160px;" >View Design</button>
-                   
-                  </div>
-                   
-                    <p>
-                     Paper VIT is a question paper supplier app that allows student to view and donate previous years question papers.
-                  </p>
-                    <p style="font-size: 12px;" class="info">Launched and made code open sourced (January 2017 - June 2017)</p>
-        
-                    <div class="rounded-box">Android Native</div>
-                    <div class="rounded-box">Flask</div>
-                    <div class="rounded-box">Django - Backend</div>
-                    
-                    
-                    
-        
-                </div>
-        
-                <div class="project-image">
-                    <img src="./images/portfolio/easyed.png" alt="Project Image">
-                </div>
-               </div>
-            </div>
-            
-            <!-- sixth Project Content End -->
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="#main">Naman Khurpia</a>
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a>
+    <a href="#case-study">Case study</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#skills">Skills</a>
+    <a class="solid" href="Naman-Khurpia-Resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <h1>I build LLM systems that hold up in production.</h1>
+
+    <div class="extract" id="about">
+      <p class="source">I’m Naman Khurpia, a <mark data-k="role" class="c1">Senior Data Scientist</mark> at <mark data-k="company" class="c2">Ushur</mark>. I’ve spent <mark data-k="experience" class="c3">5+ years</mark> building production ML, from fraud detection to AI agents. My document extraction framework combines <mark data-k="methods" class="c4">agentic workflows, fine-tuned LLMs and quantized models</mark>, and reaches <mark data-k="accuracy" class="c3">95% accuracy</mark> across 1,200 insurance entities. I also build <mark data-k="systems" class="c4">RAG assistants, voice agents and the evaluation behind them</mark>.</p>
+      <dl class="record" aria-label="The same introduction as structured data">
+        <div data-k="role"><dt>role</dt><dd class="c1">Senior Data Scientist</dd></div>
+        <div data-k="company"><dt>company</dt><dd class="c2">Ushur</dd></div>
+        <div data-k="experience"><dt>experience</dt><dd class="c3">5+ years</dd></div>
+        <div data-k="methods"><dt>methods</dt><dd class="c4">Agents, fine-tuning, quantization</dd></div>
+        <div data-k="accuracy"><dt>accuracy</dt><dd class="c3">95% across 1,200 entities</dd></div>
+        <div data-k="systems"><dt>systems</dt><dd class="c4">RAG, voice, evaluation</dd></div>
+      </dl>
+    </div>
+
+    <p class="links">
+      <a href="mailto:namankhurpia2@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/namankhurpia/">LinkedIn</a>
+      <a href="https://github.com/namankhurpia">GitHub</a>
+      <span>San Jose, California</span>
+    </p>
   </section>
-  
 
-
-
-            
-
-<!--
-
-            
-            <div id="portfolio-wrapper" class="bgrid-quarters s-bgrid-thirds cf">
-
-
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-01" title="">
-                        <img alt="" src="images/portfolio/coneato.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>AdmitWise</h5>
-                              <p>Created an Admissions portal where we evaluated profiles to analyze applicant's documents like Resume, SOP, test scores and ranking them. (React JS + Spring Boot + NLP)</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> 
-
-                
-            <div id="portfolio-wrapper" class="bgrid-quarters s-bgrid-thirds cf">
-
-
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-02" title="">
-                        <img alt="" src="images/portfolio/coneato.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>AdmitWise</h5>
-                              <p>Hyper Casual Android App - Live on PlayStore</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> 
-            
-
-            
-            <div id="portfolio-wrapper" class="bgrid-quarters s-bgrid-thirds cf">
-
-
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-03" title="">
-                        <img alt="" src="images/portfolio/coneato.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Coneato</h5>
-                              <p>Hyper Casual Android App - Live on PlayStore</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> 
-		    
-		    
-		    <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-04" title="">
-                        <img alt="" src="images/portfolio/order.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Order</h5>
-                              <p>Restaurant QR based ordering system - Backend & Android App (User and restaurant owner) </p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div>
-		    
-
-          	   <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-05" title="">
-                        <img alt="" src="images/portfolio/coffee.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>EASY ED</h5>
-                              <p>Android App</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> 
-
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-06" title="">
-                        <img alt="" src="images/portfolio/console.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>App-A-Thon 2k18</h5>
-                              <p>Android App - Live on PlayStore</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> 
-
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-07" title="">
-                        <img alt="" src="images/portfolio/judah.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Attendance App</h5>
-                              <p>Android App</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> 
-
-
-
-
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-08" title="">
-                        <img alt="" src="images/portfolio/into-the-light.png">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Paper VIT</h5>
-                              <p>Android App - Live on PlayStore</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-                  </div> 
-               
-               
-               -->
-               
-
-                  <!-- placing button-->
-</div>
-
-     <!--             
-<div style="max-width: 800px; margin: 0 auto; text-align: center;">
-<input type="button" value="View 80+ repositories on Github" onclick="window.open('https://github.com/namankhurpia')" style="background-color:gray;margin-left:auto;margin-top: 25px;margin-right:auto;display:block;margin-bottom:0%"/><br>
-                  
-<input type="button" value="View Product Designs on Uplabs" onclick="window.open('http://www.uplabs.com/namankhurpia2')" style="background-color:gray;margin-left:auto;margin-right:auto;display:block;margin-bottom:0%"/>
-<input type="button" value="Visit Blog" onclick="window.open('http://suchadummyprogrammer.blogspot.com')" style="background-color:gray;margin-left:auto;margin-top: 25px;margin-right:auto;display:block;margin-bottom:0%"/>
-</div>
--->
-</section>
-
-
-
-
-
-
-
-
-<!--
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-05" title="">
-                        <img alt="" src="images/portfolio/farmerboy.jpg">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Farmer Boy</h5>
-                              <p>Branding</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> <!-- item end -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!--
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-07" title="">
-                        <img alt="" src="images/portfolio/origami.jpg">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Origami</h5>
-                              <p>Illustrration</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div> <!-- item end -->
-
-
-
-
-
-
-
-
-
-
-<!--
-               <div class="columns portfolio-item">
-                  <div class="item-wrap">
-
-                     <a href="#modal-08" title="">
-                        <img alt="" src="images/portfolio/retrocam.jpg">
-                        <div class="overlay">
-                           <div class="portfolio-item-meta">
-          					      <h5>Retrocam</h5>
-                              <p>Web Development</p>
-          					   </div>
-                        </div>
-                        <div class="link-icon"><i class="icon-plus"></i></div>
-                     </a>
-
-                  </div>
-          		</div>  <!-- item end -->
-
-            </div> <!-- portfolio-wrapper end -->
-
-         </div> <!-- twelve columns end -->
-
-
-         <!-- Modal Popup
-	      --------------------------------------------------------------- -->
-
-
-	            <div id="modal-01" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/coneato.png" alt="" />
-
-		      <div class="description-box">
-			      <h4>Coneato</h4>
-			      <p>Hypercausal Game powered by ML model, play against your ML model or two player</p>
-               <span class="categories"><i class="fa fa-tag"></i>Android App in beta</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="https://play.google.com/store/apps/details?id=com.namankhurpia.tictactoethree&hl=en_US&gl=US" >View on Playstore</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-01 End -->
-	   
-	   
-	   
-         <div id="modal-05" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/order.png" alt="" />
-
-		      <div class="description-box">
-			      <h4>Order</h4>
-			      <p>Restaurant QR based ordering system - Backend & Android App (User and restaurant owner)</p>
-               <span class="categories"><i class="fa fa-tag"></i>Android App in beta</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="https://www.uplabs.com/posts/restaurant-booking-via-qr" >View on Uplabs</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-01 End -->
-	   
-	   
-	   
-
-
-
-         <div id="modal-06" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-coffee.png" alt="" />
-
-		      <div class="description-box">
-			      <h4>EASY ED</h4>
-			      <p>An Android-based application which enables visualizing various scientific concepts in 3-D by using augmented reality..</p>
-               <span class="categories"><i class="fa fa-tag"></i>Android App in beta</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="https://drive.google.com/open?id=1HsenOHGugsjqTPYE7TOIh5fRO008WTOG" >Details</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-01 End -->
-
-         <div id="modal-02" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-console.png" alt="" />
-
-		      <div class="description-box">
-			      <h4>App-A-thon2k18</h4>
-			      <p>An Event Management application that allows you to take attendance, conduct live quiz and allows participants to know about the event timeline.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Android App</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="https://play.google.com/store/apps/details?id=com.adgvit.appathon2k18.appathon2k18&hl=en">VIEW ON PLAYSTORE</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-02 End -->
-
-         <div id="modal-03" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-judah.png" alt="" />
-
-		      <div class="description-box">
-			      <h4>Attendance App</h4>
-			      <p>An attendance management Android application which enables teachers to mark attendance.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Android app beta</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="https://drive.google.com/open?id=1HsenOHGugsjqTPYE7TOIh5fRO008WTOG">Details</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-03 End -->
-
-         <div id="modal-04" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-intothelight.png" alt="" />
-
-		      <div class="description-box">
-			      <h4>Paper VIT</h4> <p>over 1.5k downloads</p>
-			      <p>Android App to supply question papers to entire VIT University.Running on a Django backend.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Photography</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="https://play.google.com/store/apps/details?id=com.namankhurpia.paper&hl=en">VIEW ON PLAYSTORE</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-04 End -->
-
-        <!-- <div id="modal-05" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-farmerboy.jpg" alt="" />
-
-		      <div class="description-box">
-			      <h4>Farmer Boy</h4>
-			      <p>Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Branding, Webdesign</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="link not available">Details</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-05 End -->
-
-       <!--  <div id="modal-06" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-girl.jpg" alt="" />
-
-		      <div class="description-box">
-			      <h4>Girl</h4>
-			      <p>Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Photography</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="link not available">Details</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-06 End -->
-
-         <div id="modal-07" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-origami.jpg" alt="" />
-
-		      <div class="description-box">
-			      <h4>Origami</h4>
-			      <p>Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Branding, Illustration</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="link not available">Details</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-07 End -->
-
-         <div id="modal-08" class="popup-modal mfp-hide">
-
-		      <img class="scale-with-grid" src="images/portfolio/modals/m-retrocam.jpg" alt="" />
-
-		      <div class="description-box">
-			      <h4>Retrocam</h4>
-			      <p>Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit.</p>
-               <span class="categories"><i class="fa fa-tag"></i>Webdesign, Photography</span>
-		      </div>
-
-            <div class="link-box">
-               <a href="link not available">Details</a>
-		         <a class="popup-modal-dismiss">Close</a>
-            </div>
-
-	      </div><!-- modal-01 End -->
-
-
-      </div> <!-- row End -->
-
-   </section> <!-- Portfolio Section End-->
-
-
-
-<div class="setbackwhite">
-   <section id="achievements">
-      <br>
-      <br>
-
-      <!-- achievements
-      ----------------------------------------------- -->
-                  
-                  <!--pasting start-->
-                  <div class="row skill">
-
-                     <div class="three columns header-col">
-                        <h1><span class="headonside">ACHIEVEMENTS</span></h1>
-                     </div>
-
-                     
-
-         
-                     <div class="nine columns main-col">
-            
-            
-                        <div class="bars">
-            
-                           <ul class="skills">
-                              <strong>•Mentor at Grace Hopper Conference (2023)</strong>, Open-source contribution to NodeJS-core repository.
-                              <br>
-                              <strong>•Administered workshop on Git and GitHub for Master & PhD students (2022) </strong>under guidance of Alina Vereshchaka.
-                              
-                              <p class="job-description" ><strong>•Special Achievement Award (2021) -</strong> Got Employee of the Week Award during Award Sprint. 
-                              <br>
-                              
-                              <strong>•Events Head at Apple Developers Group(2016-2018)</strong>, a VIT Chapter certified by Apple Developers University Program 
-                              <br>
-                              <strong>•1st prize at MLH Local-Hack day (2018) organized by DSC hosted by Github </strong>
-            Developed an android app that recognizes human sentiments-(depressed or not) and suggests methods to overcome depression.  
-            <br>
-            <strong>•3rd Prize Winner at Hack4Cause (2018)</strong>
-            Android app Development Competition in the field of Digital Image Processing via Augmented reality organised by IEEE-SSIT.
-            <br>
-            <strong>•3rd prize at App Challenge (2018)</strong>
-            An Android App Development Competition organized by ISTE, made an application to help the famers sell the crops directly to FCI. 
-            <br>
-            <strong>•2nd prize at Horizon (2018)</strong>
-            Web-Dev Hack organised by ISTE, accompanied the team as a designer and Android Developer and converted the website into an app.
-                              </p>
-            
-                              
-            
-            
-            
-                           </ul>
-            
-                        </div><!-- end skill-bars -->
-            
-                     </div> <!-- main-col end -->
-            
-                  </div> <!-- End skills -->
-            
-               </section>
-               <br>
-               <br>
-                  <!--pasting end-->
-		       
-               </div>
-
-
-
-
-
-
-   <!-- Call-To-Action Section
-   ================================================== -->
-   <!--<section id="call-to-action">
-
-      <div class="row">
-
-         <div class="two columns header-col">
-
-            <h1><span>Get Hosting.</span></h1>
-
-         </div>
-
-         <div class="seven columns">
-
-            <h2><a href="http://www.dreamhost.com/r.cgi?287326|STYLESHOUT">Host This Template on Dreamhost.</a></h2>
-            <p>Looking for an awesome and reliable webhosting? Try <a href="http://www.dreamhost.com/r.cgi?287326|STYLESHOUT"><span>DreamHost</span></a>.
-					Get <span>$50 off</span> when you sign up with the promocode <span>STYLESHOUT</span>. 
-					<!-- Simply type	the promocode in the box labeled "Promo Code" when placing your order. --></p>
-
-        
-
-
-
-<!--
-         </div>
-
-         <div class="three columns action">
-
-            <a href="http://www.dreamhost.com/r.cgi?287326|STYLESHOUT" class="button">Sign Up Now</a>
-
-         </div>
-
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="job">
+      <header><h3>Ushur</h3><p>Senior Data Scientist</p><p class="when">Feb 2026 – present</p><p class="role">AI Engineer</p><p class="when">Started Sep 2024</p><p class="when">Santa Clara, CA</p></header>
+      <div>
+        <h4>Document extraction</h4>
+        <p>Built the framework that pulls structured data from unstructured insurance and RFP documents, using agentic LLMs, vision-language models, OCR and quantized models. Human review is built in for high-stakes quoting.</p>
+        <div class="proof">
+          <p>95% extraction accuracy, checked against customers’ own answers</p>
+          <dl>
+            <div><dt>Tested on</dt><dd>1,200 insurance entities</dd></div>
+            <div><dt>Coverage</dt><dd>Long-term and short-term disability, dental, vision, accident, basic and voluntary life, AD&amp;D, hospital indemnity and critical illness</dd></div>
+            <div><dt>Ground truth</dt><dd>Curated by hand by third-party customers through human-in-the-loop review. The answer key came from the customers themselves, not from a model or my own team.</dd></div>
+          </dl>
+        </div>
+        <h4>Conversational and voice agents</h4>
+        <p>Built stateful agents with short-term and long-term memory on LangChain and LangGraph, with Pydantic structured outputs and Langfuse tracing. Developed a real-time voice agent that handles inbound calls and completes tasks through MCP tools.</p>
+        <h4>Retrieval</h4>
+        <p>Built a retrieval model for AI agents with a custom in-context chunking strategy, and a customer-facing RAG assistant with its own guardrails and retrieval orchestration.</p>
+        <h4>Evaluation</h4>
+        <p>Measure hallucination and factual grounding with log-probability analysis, LLM-as-a-judge, rank consistency and response entropy, alongside retrieval benchmarks for embeddings and models.</p>
+        <h4>Working with customers</h4>
+        <p>Led a customer-facing data science role, turning business requirements into AI and ML deliverables.</p>
       </div>
+    </article>
 
-   </section> <!-- Call-To-Action Section End-->
+    <article class="job">
+      <header><h3>Inpleo</h3><p>Machine Learning Engineer</p><p class="when">Mar 2024 – Jun 2024<br>Pittsburgh, PA</p></header>
+      <ul>
+        <li>Designed and trained a document OCR model with LayoutLMv3 and PyTorch Lightning, tuning <b>multi-GPU training</b> to fit memory limits on large document datasets.</li>
+        <li>Set up Kafka ingestion for high-volume, real-time document streams.</li>
+        <li>Fine-tuned LLMs to classify extracted entities, improving label accuracy over heuristic baselines, and to catch and correct OCR errors.</li>
+      </ul>
+    </article>
 
+    <article class="job">
+      <header><h3>Eitacies</h3><p>Machine Learning Engineer Intern</p><p class="when">Aug 2023 – Jan 2024<br>Santa Clara, CA</p></header>
+      <ul>
+        <li>Developed an NLP model that detects racial discrimination in video, working with a real-time detection pipeline.</li>
+        <li>Built human emotion recognition with OpenCV.</li>
+      </ul>
+    </article>
 
+    <article class="job">
+      <header><h3>Tata Consultancy Services</h3><p>System Engineer (Machine Learning)</p><p class="when">Jan 2020 – Jul 2022<br>Bangalore, India</p></header>
+      <ul>
+        <li>Led design and development of an NLP fraud detection system that flags suspicious transactions across a global user base.</li>
+        <li>Trained an RNN to convert COBOL to Java Spring on a <b>10-million-line codebase</b>. Its 68% accuracy was the highest on the team’s internal benchmark.</li>
+        <li>Worked on Western Union’s payment services, which handled transactions from 100+ countries at about <b>1 million a day</b>.</li>
+      </ul>
+    </article>
+  </section>
 
-
-
-   <!-- Contact Section
-   ================================================== -->
-   <section id="contact">
-
-         <div class="row section-head">
-
-            <div class="two columns header-col">
-
-               <h1><span>Get In Touch.</span></h1>
-
-            </div>
-
-            <div class="ten columns">
-
-                  <p class="lead">Would love to hear from you<br>email me at namankhurpia2@gmail.com 
-                  </p>
-
-            </div>
-
-         </div>
-
-         <div class="row">
-
-            <div class="eight columns">
-
-               <!-- form --><!--
-               <form action="" method="post" id="contactForm" name="contactForm">
-					<fieldset>
-
-                  <div>
-						   <label for="contactName">Name <span class="required">*</span></label>
-						   <input type="text" value="" size="35" id="contactName" name="contactName">
-                  </div>
-
-                  <div>
-						   <label for="contactEmail">Email <span class="required">*</span></label>
-						   <input type="text" value="" size="35" id="contactEmail" name="contactEmail">
-                  </div>
-
-                  <div>
-						   <label for="contactSubject">Subject</label>
-						   <input type="text" value="" size="35" id="contactSubject" name="contactSubject">
-                  </div>
-
-                  <div>
-                     <label for="contactMessage">Message <span class="required">*</span></label>
-                     <textarea cols="50" rows="15" id="contactMessage" name="contactMessage"></textarea>
-                  </div>
-
-                  <div>
-                     <button class="submit">Submit</button>
-                     <span id="image-loader">
-                        <img alt="" src="images/loader.gif">
-                     </span>
-                  </div>
-
-					</fieldset>
-				   </form> --><!-- Form End --> 
-
-               <!-- contact-warning -->
-               <div id="message-warning"> Error boy</div>
-               <!-- contact-success -->
-				   <div id="message-success">
-                  <i class="fa fa-check"></i>Your message was sent, thank you!<br>
-				   </div>
-
-            </div>
-
-
-            <aside >
-
-               <div >
-
-					   
-					   
-				   </div>
-
-               <div class="widget widget_tweets">
-
-                  <h4 class="widget-title"></h4>
-
-                  <ul id="twitter">
-                     <li>
-                        <span>
-                        
-                        <a href="#">                </a>
-                        </span>
-                        <b><a href="#"></a>              </b>
-                     </li>
-                     <li>
-                        <span>
-                        
-                        <a href="#">         </a>
-                        </span>
-                        <b><a href="#">   </a></b>
-                     </li>
-                  </ul>
-
-		         </div>
-
-            </aside>
-
+  <section id="case-study">
+    <h2>Case study</h2>
+    <a class="feature" href="hindi-speech-model.html">
+      <div>
+        <h3>I tried to teach a speech model Hindi. It didn’t learn.</h3>
+        <p>I fine-tuned Sesame CSM-1B, a 1.7B-parameter speech model, on a single GPU. This covers how I built it, how I measured it and why it failed.</p>
+        <span class="go">Read the case study</span>
       </div>
+      <dl class="record">
+        <div><dt>method</dt><dd class="c4">LoRA, 3.4M trainable</dd></div>
+        <div><dt>data</dt><dd class="c2">2,120 Hindi recordings</dd></div>
+        <div><dt>word error</dt><dd class="c3">111% before, 105% after</dd></div>
+        <div><dt>finding</dt><dd class="c1">Two bugs in the data pipeline</dd></div>
+      </dl>
+    </a>
+  </section>
 
-   </section> <!-- Contact Section End-->
+  <section id="projects">
+    <h2>Projects</h2>
 
-
-   <!-- footer
-   ================================================== -->
-   <footer>
-
-      <div class="row">
-
-         <div class="twelve columns">
-
-            <ul class="social-links">
-               <li><a href="https://www.facebook.com/NaMaN.khuRpia"><i class="fa fa-facebook" ></i></a></li>
-               <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-               <li><a href="https://plus.google.com/u/2/118001902404800108215"><i class="fa fa-google-plus"></i></a></li>
-               <li><a href="https://www.linkedin.com/in/naman-khurpia-61014373/"><i class="fa fa-linkedin"></i></a></li>
-               <li><a href="https://www.instagram.com/____tintin____/"><i class="fa fa-instagram"></i></a></li>
-               <li><a href="#"><i class="fa fa-dribbble"></i></a></li>
-               <li><a href="#"><i class="fa fa-skype"></i></a></li>
-            </ul>
-
-            
-
-         </div>
-
-         <div id="go-top"><a class="smoothscroll" title="Back to Top" href="#home"><i class="icon-up-open"></i></a></div>
-
+    <article class="project">
+      <h3><a href="https://github.com/namankhurpia/Search-Engine-Tool-MCP">Insight Engine</a></h3>
+      <div>
+        <p>One web-research endpoint for LLM agents. An agent sends a type and a query and gets clean, cited JSON back. Nine actions route between raw search and synthesized answers to control cost.</p>
+        <p class="stack">Python, Perplexity Search and Sonar APIs</p>
       </div>
+    </article>
 
-      <a class="floating-button" href="mailto:namankhurpia2@gmail.com">Hire me!</a>
+    <article class="project">
+      <h3><a href="https://github.com/namankhurpia/Easy-open-ai">Easy OpenAI</a></h3>
+      <div>
+        <p>An open-source Java library for the OpenAI API covering chat, vision, speech, transcription, images and moderation, with async, multithreaded and multi-key calls. Published on <a href="https://central.sonatype.com/artifact/io.github.namankhurpia/easyopenai">Maven Central</a>.</p>
+        <p class="stack">Java, Maven, Gradle</p>
+      </div>
+    </article>
 
-   </footer> <!-- Footer End-->
+    <article class="project">
+      <h3><a href="https://github.com/namankhurpia/AdmitWise">AdmitWise</a></h3>
+      <div>
+        <p>An admissions platform that evaluates and ranks applicants from their resume, statement of purpose and scores. My team built the first version in 24 hours at UB Hacking.</p>
+        <p class="stack">Python, Transformers, MongoDB</p>
+      </div>
+    </article>
 
-   <!-- Java Script
-   ================================================== -->
-   <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-   <script>window.jQuery || document.write('<script src="js/jquery-1.10.2.min.js"><\/script>')</script>
-   <script type="text/javascript" src="js/jquery-migrate-1.2.1.min.js"></script>
+    <article class="project">
+      <h3><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP">Clickbait spoiler detection</a></h3>
+      <div>
+        <p>My master’s project. Fine-tuned RoBERTa, DistilBERT and Sentence Transformers to find and classify the spoiler behind a clickbait post, reaching <b>73% accuracy</b>.</p>
+        <p class="stack">Transformers, Hugging Face</p>
+      </div>
+    </article>
 
-   <script src="js/jquery.flexslider.js"></script>
-   <script src="js/waypoints.js"></script>
-   <script src="js/jquery.fittext.js"></script>
-   <script src="js/magnific-popup.js"></script>
-   <script src="js/init.js"></script>
+    <p class="more">Earlier work includes the Android apps <a href="https://github.com/namankhurpia/Paper-VIT">Paper VIT</a> and <a href="https://github.com/namankhurpia/Easy-Ed">Easy Ed</a>, and the game <a href="https://github.com/namankhurpia/Coneato-v2">Coneato</a>. <a href="https://github.com/namankhurpia?tab=repositories">See everything on GitHub</a>.</p>
+  </section>
 
+  <section id="research">
+    <h2>Research</h2>
+    <ul class="papers">
+      <li><a href="https://ieeexplore.ieee.org/document/9719478">Analysis of Machine Code Using Natural Language Processing</a><span>IEEE ICISSGT, 2021. Sole author.</span></li>
+      <li><a href="https://doi.org/10.1007/978-981-15-4308-1_40">Simulation of MD Using OpenMP and OpenMP–SIMD</a><span>Springer, Advances in Fluid Dynamics, 2020. First author.</span></li>
+      <li><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP/blob/main/reports/namankhu.pdf">Clickbait Spoiler Detection and Classification Using Transformers</a><span>Project report, University at Buffalo, 2023.</span></li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>LLM systems</dt><dd>RAG, AI agents, MCP, LangChain, LangGraph, vector search, guardrails, prompt engineering, structured outputs</dd></div>
+      <div><dt>Models and training</dt><dd>PyTorch, PyTorch Lightning, TensorFlow, Transformers, LoRA/QLoRA, quantization, multi-GPU training, Hydra</dd></div>
+      <div><dt>Evaluation</dt><dd>Langfuse, LLM-as-a-judge, log-probability analysis, retrieval benchmarks, hallucination measurement</dd></div>
+      <div><dt>Infrastructure</dt><dd>AWS, AWS Bedrock, Azure, Docker, Kafka, Groq</dd></div>
+      <div><dt>Languages</dt><dd>Python, Java, TypeScript, JavaScript</dd></div>
+    </dl>
+  </section>
+
+  <section id="achievements">
+    <h2>Education and awards</h2>
+    <ul class="papers">
+      <li><strong>MS, Computer Science and Engineering</strong><span>University at Buffalo, 2024. AI specialization, GPA 3.83/4.</span></li>
+      <li><strong>BTech, Computer Science and Engineering</strong><span>Vellore Institute of Technology, 2020. GPA 8.49/10.</span></li>
+      <li><strong>Ushur hackathon winner</strong><span>For a real-time voice agent that takes customer calls.</span></li>
+      <li><strong>OpenAI award for 10 billion API tokens</strong><span>A team milestone, driven by Ushur’s document extraction and conversational AI.</span></li>
+      <li><strong>Mentor, Grace Hopper Conference</strong><span>2023. Open-source contribution to Node.js core.</span></li>
+      <li><strong>First prize, MLH Local Hack Day</strong><span>2018. An Android app that recognizes signs of depression.</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Have a hard AI problem?</h2>
+    <p><a href="mailto:namankhurpia2@gmail.com">namankhurpia2@gmail.com</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Naman Khurpia, San Jose, California</p>
+  <p><a href="llms.txt">Plain-text version for LLMs</a> <a href="https://leetcode.com/namankhurpia2/">LeetCode</a> <a href="https://suchadummyprogrammer.blogspot.com/">Blog</a></p>
+</footer>
+
+<script>
+// Hovering a phrase or a field highlights its counterpart.
+const box = document.querySelector('.extract');
+const link = k => {
+  box.classList.toggle('linked', !!k);
+  box.querySelectorAll('[data-k]').forEach(el => el.classList.toggle('on', el.dataset.k === k));
+};
+box.addEventListener('pointerover', e => link(e.target.closest('[data-k]')?.dataset.k));
+box.addEventListener('pointerleave', () => link());
+</script>
 </body>
-
 </html>
