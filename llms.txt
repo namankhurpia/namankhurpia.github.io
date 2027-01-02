@@ -16,24 +16,30 @@ Areas of work: applied AI engineering, machine learning engineering, LLM enginee
 
 ### [Ushur](https://ushur.ai/) (Santa Clara, CA)
 Positions: Senior Data Scientist (February 2026 – present); AI Engineer (started September 2024).
-- Built a document extraction framework using agentic workflows, fine-tuned LLMs, vision-language models, OCR and quantized models. 95% extraction accuracy across 1,200 insurance entities, measured against ground truth that third-party customers curated by hand through human-in-the-loop review. Coverage: long-term and short-term disability, dental, vision, accident, basic and voluntary life, AD&D, hospital indemnity, critical illness.
+- Built a document extraction framework using agentic workflows, fine-tuned LLMs, vision-language models, OCR and quantized models. Volume: about 8,000 RFPs a month, with around 30 files in each. Scope: 1,200 entities, drawn from about 100,000 documents and 100+ US insurance carriers. 95% extraction accuracy, measured against ground truth that third-party customers curated by hand through human-in-the-loop review. Coverage: long-term and short-term disability, dental, vision, accident, basic and voluntary life, AD&D, hospital indemnity, critical illness.
 - Built stateful conversational agents with short-term and long-term memory using LangChain, LangGraph, Pydantic structured outputs and Langfuse tracing.
 - Developed a real-time voice agent that handles inbound calls and executes tasks through the Model Context Protocol (MCP).
-- Built a retrieval model for AI agents with a custom in-context chunking strategy, and a customer-facing RAG assistant with custom guardrails.
+- Chunking and retrieval for RAG: In RAG, the way documents are split decides what the model gets to see. I designed a custom in-context chunking strategy for our AI agents, and built a customer-facing RAG assistant with its own guardrails and retrieval orchestration.
 - Evaluates LLMs with log-probability analysis, LLM-as-a-judge, rank consistency, response entropy and retrieval benchmarks.
-- Led a customer-facing data science role, turning business requirements into AI and ML deliverables.
+- Worked directly with customers to turn business requirements into AI and ML deliverables.
 
 ### [Inpleo](https://inpleo.com/), Machine Learning Engineer (March 2024 – June 2024, Pittsburgh, PA)
-- Trained a LayoutLMv3 document OCR model with PyTorch Lightning on multiple GPUs, with Kafka ingestion.
-- Fine-tuned LLMs for entity classification, improving label accuracy over heuristic baselines, and for OCR correction.
+- Document extraction models: Fine-tuned [LayoutLMv2](https://arxiv.org/abs/2012.14740) and [LayoutLMv3](https://arxiv.org/abs/2204.08387) to extract data from driver’s licenses and auto insurance documents. Extraction came from trained models, not prompts or agents.
+- Why LayoutLMv3: I worked from the full LayoutLMv3 paper. The model reads the words, their position and the page image together in one transformer. That suits IDs and insurance forms, where the layout tells you what each value means.
+- Training at scale: Trained on large document datasets with PyTorch Lightning, tuning multi-GPU training to stay within memory limits.
+- Fixing errors after OCR: A layout model inherits every mistake in the OCR text it reads. I fine-tuned language models to catch and correct those mistakes, and to classify extracted entities, improving label accuracy over heuristic baselines.
+- Data pipeline: Set up the Kafka topics and brokers that fed high-volume, real-time document streams to the models.
 
 ### [Eitacies](https://www.eitacies.com/), Machine Learning Engineer Intern (August 2023 – January 2024, Santa Clara, CA)
-- Developed an NLP model to detect racial discrimination in video, used with a real-time pipeline. Added emotion recognition with OpenCV.
+- Multimodal bias detection: Developed a model that detects racial discrimination in video, drawing on what is said, how it is said and what is on screen. It paired Bi-LSTMs with Transformer encoders and worked with a real-time detection pipeline.
+- Hard-to-label examples: Implicit bias is subtle, and clear examples are scarce. I used few-shot prompting with GPT-3 and multithreaded calls to the OpenAI Moderation API to set a baseline and add training data for the hardest cases.
+- Computer vision: Built facial emotion recognition with OpenCV to give the model more context, and an algorithm that detects when a person moves away from the camera during a test.
 
-### [Tata Consultancy Services](https://www.tcs.com/), System Engineer, Machine Learning (January 2020 – July 2022, Bangalore, India)
-- Led design and development of an NLP fraud detection system for user transactions.
-- Trained an RNN for COBOL to Java Spring conversion on a 10-million-line codebase: 68% accuracy, the highest on the team's internal benchmark.
-- Worked on Western Union payment services covering 100+ countries and about 1 million transactions a day.
+### [Tata Consultancy Services](https://www.tcs.com/), Systems Engineer (Machine Learning Engineer) (January 2020 – July 2022, Bangalore, India)
+- Fraud detection: Led design and development of an NLP fraud detection system that flags suspicious transactions across a global user base.
+- COBOL to Java with a neural network: Trained an RNN to convert COBOL to Java Spring on a 10-million-line codebase. Its 68% accuracy was the highest on the team’s internal benchmark. I also wrote a script to map variables and remove duplicates across the code.
+- Payments at scale: Helped move [Western Union](https://www.westernunion.com/)’s money transfer system from COBOL to Java Spring microservices. I built the service that validates and stores money orders, using Postgres and Kafka, with a shared encryption layer for sensitive customer data. The platform handled transactions from 100+ countries at about 1 million a day.
+- Working across teams: Worked with 10+ teams on the migration and guided 10 new developers.
 
 ## Case study
 
@@ -43,9 +49,9 @@ Positions: Senior Data Scientist (February 2026 – present); AI Engineer (start
 
 - [Fine-tuning Sesame CSM-1B for Hindi](https://github.com/namankhurpia/Fine-tune-Sesame-CSM-1B-for-Hindi): End-to-end LoRA pipeline for a 1.7B-parameter speech model, training 3.4M parameters on a single GPU, with Whisper-based evaluation. The run did not learn Hindi. [Case study](https://namankhurpia.github.io/hindi-speech-model.html): evaluation loss moved 0.56% over 15 epochs, word error rate was 111% before and 105% after, and a code review found two data-pipeline bugs.
 - [Insight Engine](https://github.com/namankhurpia/Search-Engine-Tool-MCP): Web-research endpoint that returns clean, cited JSON to LLM agents.
-- [Easy OpenAI](https://github.com/namankhurpia/Easy-open-ai): Open-source Java library for the OpenAI API, published on Maven Central, with async, multithreaded and multi-key calls.
+- [Easy OpenAI](https://github.com/namankhurpia/Easy-open-ai): Open-source Java library for the OpenAI API, published on Maven Central with 21 GitHub stars, with async, multithreaded and multi-key calls.
 - [AdmitWise](https://github.com/namankhurpia/AdmitWise): Admissions platform that evaluates and ranks applicants with transformer models.
-- [Clickbait spoiler detection](https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP): Master's project using RoBERTa, DistilBERT and Sentence Transformers; 73% accuracy.
+- [Clickbait spoiler detection](https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP): Research work with a team at the University at Buffalo, using RoBERTa, DistilBERT and Sentence Transformers; 73% accuracy.
 
 ## Publications
 
@@ -55,7 +61,7 @@ Positions: Senior Data Scientist (February 2026 – present); AI Engineer (start
 ## Skills
 
 - LLM systems: RAG, AI agents, MCP, LangChain, LangGraph, vector search, guardrails, prompt engineering, structured outputs
-- Models and training: PyTorch, PyTorch Lightning, TensorFlow, Transformers, LoRA, QLoRA, quantization, multi-GPU training, Hydra
+- Models and training: PyTorch, PyTorch Lightning, TensorFlow, Transformers, LoRA, QLoRA, LayoutLMv2, LayoutLMv3, OpenCV, quantization, multi-GPU training, Hydra
 - Evaluation: Langfuse, LLM-as-a-judge, log-probability analysis, retrieval benchmarks
 - Infrastructure: AWS, AWS Bedrock, Azure, Docker, Kafka, Groq
 - Languages: Python, Java, TypeScript, JavaScript
@@ -69,5 +75,10 @@ Positions: Senior Data Scientist (February 2026 – present); AI Engineer (start
 
 - Ushur hackathon winner, for a real-time voice agent.
 - OpenAI award for 10 billion API tokens, a team milestone driven by Ushur's document extraction and conversational AI.
-- Mentor, Grace Hopper Conference, 2023. Contributed to the [Node.js website](https://github.com/nodejs/nodejs.org/pull/5847).
+- Mentor, Grace Hopper Conference, 2023. Also contributed to the open-source Node.js project.
 - First prize, MLH Local Hack Day, 2018.
+
+## Hobbies
+
+- [Bottoms Up!](https://bottomsup.tech/): Co-op browser physics game for one to four players, built with three.js, Rapier and WebSockets. [Code](https://github.com/namankhurpia/Bottomsup)
+- [See Tame Impala](https://tameimpala.fun/): Pixel-art visualizer for all 13 songs on Tame Impala's Currents, drawn live in code and synced to Spotify. [Code](https://github.com/namankhurpia/SeeTameImpala)

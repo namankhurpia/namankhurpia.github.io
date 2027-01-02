@@ -95,6 +95,7 @@ h3 a, mark a { color: inherit; }
 /* Projects */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .project { display: flex; flex-direction: column; background: var(--gray); border-radius: 28px; padding: 40px; }
+.band .project { background: #fff; }
 .project h3 { font-size: 1.75rem; letter-spacing: -.025em; }
 .project > div { display: flex; flex-direction: column; flex: 1; margin-top: 12px; }
 .project .stack { margin-top: auto; padding-top: 24px; }

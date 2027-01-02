@@ -26,7 +26,7 @@
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://namankhurpia.github.io/",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://namankhurpia.github.io/#naman",
@@ -71,7 +71,7 @@
     </p>
 
     <div class="extract" id="about">
-      <p class="source">I’m Naman Khurpia, a <mark data-k="now" class="c1">Senior Data Scientist</mark> at <mark data-k="now" class="c1"><a href="https://ushur.ai/">Ushur</a></mark>. I’ve spent <mark data-k="experience" class="c3">5+ years</mark> building production ML, from fraud detection to AI agents. My document extraction framework combines <mark data-k="stack" class="c2">agentic workflows, fine-tuned LLMs and quantized models</mark>, and reaches <mark data-k="accuracy" class="c3"><a class="jump" href="#proof">95% accuracy</a></mark> on most insurance documents. I also build <mark data-k="builds" class="c4">RAG assistants, voice agents and the evaluation behind them</mark>.</p>
+      <p class="source">I’m Naman Khurpia, a <mark data-k="now" class="c1">Senior Data Scientist</mark> at <mark data-k="now" class="c1"><a href="https://ushur.ai/">Ushur</a></mark>. I’ve spent <mark data-k="experience" class="c3">5+ years</mark> building production ML, from fraud detection to AI agents. My document extraction framework combines <mark data-k="stack" class="c2">agentic workflows, fine-tuned LLMs and quantized models</mark>, handles about <mark data-k="scale" class="c4">8,000 insurance RFPs a month</mark> and reaches <mark data-k="accuracy" class="c3"><a class="jump" href="#proof">95% accuracy</a></mark>. I also build <mark data-k="builds" class="c4">RAG assistants, voice agents and the evaluation behind them</mark>.</p>
       <dl class="record" aria-label="At a glance">
         <div data-k="now" class="c1"><dt>Now</dt><dd>Senior Data Scientist at Ushur</dd></div>
         <div data-k="experience" class="c3"><dt>Experience</dt><dd>5+ years in production ML</dd></div>
@@ -95,46 +95,63 @@
         <div class="proof" id="proof">
           <p>95% extraction accuracy, checked against customers’ own answers</p>
           <dl>
-            <div><dt>Tested on</dt><dd>1,200 insurance entities</dd></div>
+            <div><dt>Volume</dt><dd>About 8,000 RFPs a month, with around 30 files in each</dd></div>
+            <div><dt>Scope</dt><dd>1,200 entities, drawn from about 100,000 documents and 100+ US insurance carriers</dd></div>
             <div><dt>Coverage</dt><dd>Long-term and short-term disability, dental, vision, accident, basic and voluntary life, AD&amp;D, hospital indemnity and critical illness</dd></div>
             <div><dt>Ground truth</dt><dd>Curated by hand by third-party customers through human-in-the-loop review. The answer key came from the customers themselves, not from a model or my own team.</dd></div>
           </dl>
         </div>
         <h4>Conversational and voice agents</h4>
         <p>Built stateful agents with short-term and long-term memory on LangChain and LangGraph, with Pydantic structured outputs and Langfuse tracing. Developed a real-time voice agent that handles inbound calls and completes tasks through MCP tools.</p>
-        <h4>Retrieval</h4>
-        <p>Built a retrieval model for AI agents with a custom in-context chunking strategy, and a customer-facing RAG assistant with its own guardrails and retrieval orchestration.</p>
+        <h4>Chunking and retrieval for RAG</h4>
+        <p>In RAG, the way documents are split decides what the model gets to see. I designed a custom in-context chunking strategy for our AI agents, and built a customer-facing RAG assistant with its own guardrails and retrieval orchestration.</p>
         <h4>Evaluation</h4>
-        <p>Measure hallucination and factual grounding with log-probability analysis, LLM-as-a-judge, rank consistency and response entropy, alongside retrieval benchmarks for embeddings and models.</p>
+        <p>Measured hallucination and factual grounding with log-probability analysis, LLM-as-a-judge, rank consistency and response entropy, alongside retrieval benchmarks for embeddings and models.</p>
         <h4>Working with customers</h4>
-        <p>Led a customer-facing data science role, turning business requirements into AI and ML deliverables.</p>
+        <p>Worked directly with customers to turn business requirements into AI and ML deliverables.</p>
       </div>
     </article>
 
     <article class="job">
       <header><h3><a href="https://inpleo.com/">Inpleo</a></h3><p>Machine Learning Engineer</p><p class="when">Mar 2024 – Jun 2024<br>Pittsburgh, PA</p></header>
-      <ul>
-        <li>Designed and trained a document OCR model with LayoutLMv3 and PyTorch Lightning, tuning <b>multi-GPU training</b> to fit memory limits on large document datasets.</li>
-        <li>Set up Kafka ingestion for high-volume, real-time document streams.</li>
-        <li>Fine-tuned LLMs to classify extracted entities, improving label accuracy over heuristic baselines, and to catch and correct OCR errors.</li>
-      </ul>
+      <div>
+        <h4>Document extraction models</h4>
+        <p>Fine-tuned <a href="https://arxiv.org/abs/2012.14740">LayoutLMv2</a> and <a href="https://arxiv.org/abs/2204.08387">LayoutLMv3</a> to extract data from driver’s licenses and auto insurance documents. Extraction came from trained models, not prompts or agents.</p>
+        <h4>Why LayoutLMv3</h4>
+        <p>I worked from the full LayoutLMv3 paper. The model reads the words, their position and the page image together in one transformer. That suits IDs and insurance forms, where the layout tells you what each value means.</p>
+        <h4>Training at scale</h4>
+        <p>Trained on large document datasets with PyTorch Lightning, tuning <b>multi-GPU training</b> to stay within memory limits.</p>
+        <h4>Fixing errors after OCR</h4>
+        <p>A layout model inherits every mistake in the OCR text it reads. I fine-tuned language models to catch and correct those mistakes, and to classify extracted entities, improving label accuracy over heuristic baselines.</p>
+        <h4>Data pipeline</h4>
+        <p>Set up the Kafka topics and brokers that fed high-volume, real-time document streams to the models.</p>
+      </div>
     </article>
 
     <article class="job">
       <header><h3><a href="https://www.eitacies.com/">Eitacies</a></h3><p>Machine Learning Engineer Intern</p><p class="when">Aug 2023 – Jan 2024<br>Santa Clara, CA</p></header>
-      <ul>
-        <li>Developed an NLP model that detects racial discrimination in video, working with a real-time detection pipeline.</li>
-        <li>Built human emotion recognition with OpenCV.</li>
-      </ul>
+      <div>
+        <h4>Multimodal bias detection</h4>
+        <p>Developed a model that detects racial discrimination in video, drawing on what is said, how it is said and what is on screen. It paired Bi-LSTMs with Transformer encoders and worked with a real-time detection pipeline.</p>
+        <h4>Hard-to-label examples</h4>
+        <p>Implicit bias is subtle, and clear examples are scarce. I used few-shot prompting with GPT&#8209;3 and multithreaded calls to the OpenAI Moderation API to set a baseline and add training data for the hardest cases.</p>
+        <h4>Computer vision</h4>
+        <p>Built facial emotion recognition with OpenCV to give the model more context, and an algorithm that detects when a person moves away from the camera during a test.</p>
+      </div>
     </article>
 
     <article class="job">
-      <header><h3><a href="https://www.tcs.com/">Tata Consultancy Services</a></h3><p>System Engineer (Machine Learning)</p><p class="when">Jan 2020 – Jul 2022<br>Bangalore, India</p></header>
-      <ul>
-        <li>Led design and development of an NLP fraud detection system that flags suspicious transactions across a global user base.</li>
-        <li>Trained an RNN to convert COBOL to Java Spring on a <b>10-million-line codebase</b>. Its 68% accuracy was the highest on the team’s internal benchmark.</li>
-        <li>Worked on <a href="https://www.westernunion.com/">Western Union</a>’s payment services, which handled transactions from 100+ countries at about <b>1 million a day</b>.</li>
-      </ul>
+      <header><h3><a href="https://www.tcs.com/">Tata Consultancy Services</a></h3><p>Systems Engineer (Machine Learning Engineer)</p><p class="when">Jan 2020 – Jul 2022<br>Bangalore, India</p></header>
+      <div>
+        <h4>Fraud detection</h4>
+        <p>Led design and development of an NLP fraud detection system that flags suspicious transactions across a global user base.</p>
+        <h4>COBOL to Java with a neural network</h4>
+        <p>Trained an RNN to convert COBOL to Java Spring on a <b>10-million-line codebase</b>. Its 68% accuracy was the highest on the team’s internal benchmark. I also wrote a script to map variables and remove duplicates across the code.</p>
+        <h4>Payments at scale</h4>
+        <p>Helped move <a href="https://www.westernunion.com/">Western Union</a>’s money transfer system from COBOL to Java Spring microservices. I built the service that validates and stores money orders, using Postgres and Kafka, with a shared encryption layer for sensitive customer data. The platform handled transactions from 100+ countries at about <b>1 million a day</b>.</p>
+        <h4>Working across teams</h4>
+        <p>Worked with 10+ teams on the migration and guided 10 new developers.</p>
+      </div>
     </article>
   </section>
 
@@ -171,7 +188,7 @@
     <article class="project">
       <h3><a href="https://github.com/namankhurpia/Easy-open-ai">Easy OpenAI</a></h3>
       <div>
-        <p>An open-source Java library for the OpenAI API covering chat, vision, speech, transcription, images and moderation, with async, multithreaded and multi-key calls. Published on Maven Central.</p>
+        <p>An open-source Java library for the OpenAI API covering chat, vision, speech, transcription, images and moderation, with async, multithreaded and multi-key calls. Published on Maven Central, with <b>21 GitHub stars</b>.</p>
         <p class="stack">Java, Maven, Gradle</p>
         <p class="out"><a href="https://github.com/namankhurpia/Easy-open-ai">GitHub</a> <a href="https://central.sonatype.com/artifact/io.github.namankhurpia/easyopenai">Maven Central</a></p>
       </div>
@@ -189,9 +206,9 @@
     <article class="project">
       <h3><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP">Clickbait spoiler detection</a></h3>
       <div>
-        <p>My master’s project. Fine-tuned RoBERTa, DistilBERT and Sentence Transformers to find and classify the spoiler behind a clickbait post, reaching <b>73% accuracy</b>.</p>
+        <p>Research work with my team at the University at Buffalo. We fine-tuned RoBERTa, DistilBERT and Sentence Transformers to find and classify the spoiler behind a clickbait post, reaching <b>73% accuracy</b>.</p>
         <p class="stack">Transformers, Hugging Face</p>
-        <p class="out"><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP">GitHub</a> <a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP/blob/main/reports/namankhu.pdf">Report (PDF)</a></p>
+        <p class="out"><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP">GitHub</a> <a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP/blob/main/reports/namankhu.pdf">Paper (PDF)</a></p>
       </div>
     </article>
 
@@ -204,7 +221,7 @@
     <ul class="papers">
       <li><a href="https://ieeexplore.ieee.org/document/9719478">Analysis of Machine Code Using Natural Language Processing</a><span>IEEE ICISSGT, 2021. Sole author.</span></li>
       <li><a href="https://doi.org/10.1007/978-981-15-4308-1_40">Simulation of MD Using OpenMP and OpenMP–SIMD</a><span>Springer, Advances in Fluid Dynamics, 2020. First author.</span></li>
-      <li><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP/blob/main/reports/namankhu.pdf">Clickbait Spoiler Detection and Classification Using Transformers</a><span>Project report, University at Buffalo, 2023.</span></li>
+      <li><a href="https://github.com/namankhurpia/Spoiler-detection-and-classification-using-NLP/blob/main/reports/namankhu.pdf">Clickbait Spoiler Detection and Classification Using Transformers</a><span>Research work at the University at Buffalo, 2023. Unpublished paper.</span></li>
     </ul>
   </section>
 
@@ -212,7 +229,7 @@
     <h2>Skills</h2>
     <dl class="skills">
       <div><dt>LLM systems</dt><dd>RAG, AI agents, MCP, LangChain, LangGraph, vector search, guardrails, prompt engineering, structured outputs</dd></div>
-      <div><dt>Models and training</dt><dd>PyTorch, PyTorch Lightning, TensorFlow, Transformers, LoRA/QLoRA, quantization, multi-GPU training, Hydra</dd></div>
+      <div><dt>Models and training</dt><dd>PyTorch, PyTorch Lightning, TensorFlow, Transformers, LoRA/QLoRA, LayoutLM, OpenCV, quantization, multi-GPU training, Hydra</dd></div>
       <div><dt>Evaluation</dt><dd>Langfuse, LLM-as-a-judge, log-probability analysis, retrieval benchmarks, hallucination measurement</dd></div>
       <div><dt>Infrastructure</dt><dd>AWS, AWS Bedrock, Azure, Docker, Kafka, Groq</dd></div>
       <div><dt>Languages</dt><dd>Python, Java, TypeScript, JavaScript</dd></div>
@@ -226,13 +243,35 @@
       <li><strong>BTech, Computer Science and Engineering</strong><span><a href="https://vit.ac.in/">Vellore Institute of Technology</a>, 2020. GPA 8.49/10.</span></li>
       <li><strong>Ushur hackathon winner</strong><span>For a real-time voice agent that takes customer calls.</span></li>
       <li><strong>OpenAI award for 10 billion API tokens</strong><span>A team milestone, driven by Ushur’s document extraction and conversational AI.</span></li>
-      <li><strong>Mentor, Grace Hopper Conference</strong><span>2023. Contributed to the <a href="https://github.com/nodejs/nodejs.org/pull/5847">Node.js website</a>.</span></li>
+      <li><strong>Mentor, Grace Hopper Conference</strong><span>2023. Also contributed to the open-source Node.js project.</span></li>
       <li><strong>First prize, MLH Local Hack Day</strong><span>2018. An Android app that recognizes signs of depression.</span></li>
     </ul>
   </section>
 
+  <section id="hobbies" class="band">
+    <h2>Hobbies</h2>
+    <div class="grid">
+      <article class="project">
+        <h3><a href="https://bottomsup.tech/">Bottoms Up!</a></h3>
+        <div>
+          <p>A silly co-op browser game I made for friends. Up to four players share one round raft, and the only engine is farts. You win by tooting together.</p>
+          <p class="stack">three.js, Rapier physics, WebSockets</p>
+          <p class="out"><a href="https://bottomsup.tech/">Play it</a> <a href="https://github.com/namankhurpia/Bottomsup">GitHub</a></p>
+        </div>
+      </article>
+      <article class="project">
+        <h3><a href="https://tameimpala.fun/">See Tame Impala</a></h3>
+        <div>
+          <p>What I vibe to in my free time. All 13 songs on <i>Currents</i>, turned into pixel art that is drawn live in code and moves in time with the music.</p>
+          <p class="stack">JavaScript, Spotify player</p>
+          <p class="out"><a href="https://tameimpala.fun/">Watch it</a> <a href="https://github.com/namankhurpia/SeeTameImpala">GitHub</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="contact" class="contact">
-    <h2>Have a hard AI problem?</h2>
+    <h2>Let’s talk.</h2>
     <p><a href="mailto:namankhurpia2@gmail.com">namankhurpia2@gmail.com</a></p>
   </section>
 </main>
